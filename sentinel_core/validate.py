@@ -60,8 +60,8 @@ def validate_findings(records: list[dict]) -> list[str]:
         if 'verdict' in item:
             if item.get('verdict') not in VALID_VERDICTS:
                 errors.append(f'{prefix}: invalid verdict')
-            elif item.get('status') != item.get('verdict'):
-                errors.append(f'{prefix}: verdict must match status')
+            elif item.get('status') in VALID_VERDICTS and item.get('status') != item.get('verdict'):
+                errors.append(f'{prefix}: verdict must match audit status')
         if item.get('confidence') not in {'low','medium','high'}:
             errors.append(f'{prefix}: invalid confidence')
         fp = item.get('fingerprint')

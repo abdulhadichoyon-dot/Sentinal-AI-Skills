@@ -9,57 +9,106 @@ FP = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$")
 REQUIRED_FINDING = {"verdict", "fingerprint", "title", "description", "trace", "evidence"}
 REQUIRED_LEDGER = {"coverage_id", "canonical_refs", "surface", "boundary", "subsystem", "attack_class", "starting_paths", "ordinary_attack_class_block", "selected_companion_blocks", "excluded_blocks", "prior_status", "attempts", "wave", "status", "agent_id", "reviewed_paths", "local_checks", "result_fingerprints", "unresolved"}
 
-def _text(value: Any) -> bool: return isinstance(value, str) and bool(value.strip())
-def _trace(items: Any) -> bool: return isinstance(items, list) and bool(items) and all(isinstance(x, dict) and _text(x.get("file")) and isinstance(x.get("line"), int) and x["line"] > 0 for x in items)
-def _evidence(items: Any) -> bool: return isinstance(items, list) and bool(items) and all(isinstance(x, dict) and _text(x.get("file")) and isinstance(x.get("line"), int) and x["line"] > 0 for x in items)
+
+def _text(value: Any) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _trace(items: Any) -> bool:
+    return isinstance(items, list) and bool(items) and all(isinstance(x, dict) and _text(x.get("file")) and isinstance(x.get("line"), int) and x["line"] > 0 for x in items)
+
+
+def _evidence(items: Any) -> bool:
+    return isinstance(items, list) and bool(items) and all(isinstance(x, dict) and _text(x.get("file")) and isinstance(x.get("line"), int) and x["line"] > 0 for x in items)
+
 
 def validate_cloudflare_findings(findings: Any) -> list[str]:
     errors: list[str] = []
-    if not isinstance(findings, list): return ["findings must be a list"]
-    previous = None; seen = set()
+    if not isinstance(findings, list):
+        return ["findings must be a list"]
+    previous = None
+    seen = set()
     for i, item in enumerate(findings):
         p = f"findings[{i}]"
-        if not isinstance(item, dict): errors.append(f"{p}: must be an object"); continue
-        missing = sorted(REQUIRED_FINDING - item.keys())
-        errors += [f"{p}: missing {key}" for key in missing]
+        if not isinstance(item, dict):
+            errors.append(f"{p}: must be an object")
+            continue
+        errors += [f"{p}: missing {key}" for key in sorted(REQUIRED_FINDING - item.keys())]
         verdict = item.get("verdict")
-        if verdict not in VERDICTS: errors.append(f"{p}.verdict: invalid verdict")
+        if verdict not in VERDICTS:
+            errors.append(f"{p}.verdict: invalid verdict")
         fp = item.get("fingerprint")
-        if not _text(fp) or not FP.fullmatch(fp): errors.append(f"{p}.fingerprint: invalid fingerprint")
-        elif fp in seen: errors.append(f"{p}.fingerprint: duplicate fingerprint")
+        if not _text(fp) or not FP.fullmatch(fp):
+            errors.append(f"{p}.fingerprint: invalid fingerprint")
+        elif fp in seen:
+            errors.append(f"{p}.fingerprint: duplicate fingerprint")
         else:
             seen.add(fp)
-            if previous is not None and fp < previous: errors.append(f"{p}.fingerprint: findings must be sorted lexicographically")
+            if previous is not None and fp < previous:
+                errors.append(f"{p}.fingerprint: findings must be sorted lexicographically")
             previous = fp
         for key in ("title", "description"):
-            if not _text(item.get(key)): errors.append(f"{p}.{key}: required visible text")
-        if not _trace(item.get("trace")): errors.append(f"{p}.trace: invalid trace")
-        if not _evidence(item.get("evidence")): errors.append(f"{p}.evidence: invalid evidence")
+            if not _text(item.get(key)):
+                errors.append(f"{p}.{key}: required visible text")
+        if not _trace(item.get("trace")):
+            errors.append(f"{p}.trace: invalid trace")
+        if not _evidence(item.get("evidence")):
+            errors.append(f"{p}.evidence: invalid evidence")
         if verdict == "confirmed":
             for key in ("root_cause", "intended_behavior", "execution", "remediation", "severity", "confidence"):
-                if key not in item: errors.append(f"{p}: confirmed finding missing {key}")
+                if key not in item:
+                    errors.append(f"{p}: confirmed finding missing {key}")
+            execution = item.get("execution")
+            if not isinstance(execution, dict) or not execution.get("payloads") or not _text(execution.get("observed_result")):
+                errors.append(f"{p}.execution: payloads and observed_result are required")
         elif verdict == "needs_validation":
-            if not _text(item.get("claimed_root_cause")): errors.append(f"{p}.claimed_root_cause: required")
-            if not isinstance(item.get("blockers"), list) or not item["blockers"]: errors.append(f"{p}.blockers: required")
-        elif verdict == "rejected" and not _text(item.get("reason")):
-            errors.append(f"{p}.reason: required")
+            if not _text(item.get("claimed_root_cause")):
+                errors.append(f"{p}.claimed_root_cause: required")
+            if not isinstance(item.get("blockers"), list) or not item["blockers"] or any(not _text(x) for x in item["blockers"]):
+                errors.append(f"{p}.blockers: required")
+            plan = item.get("validation_plan")
+            if not isinstance(plan, dict) or not any(_text(plan.get(k)) for k in ("local", "deployment")):
+                errors.append(f"{p}.validation_plan: local or deployment plan is required")
+        elif verdict == "rejected":
+            if not _text(item.get("claimed_root_cause")):
+                errors.append(f"{p}.claimed_root_cause: required")
+            if not _text(item.get("reason")):
+                errors.append(f"{p}.reason: required")
     return errors
+
 
 def validate_cloudflare_coverage_ledger(ledger: Any) -> list[str]:
     errors: list[str] = []
-    if not isinstance(ledger, list): return ["coverage ledger must be a list"]
-    previous = None; seen = set()
+    if not isinstance(ledger, list):
+        return ["coverage ledger must be a list"]
+    previous = None
+    seen = set()
     for i, unit in enumerate(ledger):
         p = f"ledger[{i}]"
-        if not isinstance(unit, dict): errors.append(f"{p}: must be an object"); continue
+        if not isinstance(unit, dict):
+            errors.append(f"{p}: must be an object")
+            continue
         errors += [f"{p}: missing {key}" for key in sorted(REQUIRED_LEDGER - unit.keys())]
         cid = unit.get("coverage_id")
-        if not _text(cid): errors.append(f"{p}.coverage_id: required")
-        elif cid in seen: errors.append(f"{p}.coverage_id: duplicate")
+        if not _text(cid):
+            errors.append(f"{p}.coverage_id: required")
+        elif cid in seen:
+            errors.append(f"{p}.coverage_id: duplicate")
         else:
             seen.add(cid)
-            if previous is not None and cid < previous: errors.append(f"{p}.coverage_id: units must be sorted lexicographically")
+            if previous is not None and cid < previous:
+                errors.append(f"{p}.coverage_id: units must be sorted lexicographically")
             previous = cid
-        if unit.get("status") not in LEDGER_STATUSES: errors.append(f"{p}.status: invalid status")
-        if not isinstance(unit.get("canonical_refs"), dict) or not all(_text(unit["canonical_refs"].get(k)) for k in ("surface", "boundary", "subsystem", "attack_class")): errors.append(f"{p}.canonical_refs: invalid references")
+        if unit.get("status") not in LEDGER_STATUSES:
+            errors.append(f"{p}.status: invalid status")
+        refs = unit.get("canonical_refs")
+        if not isinstance(refs, dict) or not all(_text(refs.get(k)) for k in ("surface", "boundary", "subsystem", "attack_class")):
+            errors.append(f"{p}.canonical_refs: invalid references")
+        if unit.get("status") == "covered":
+            if not _text(unit.get("agent_id")):
+                errors.append(f"{p}.agent_id: covered unit requires an owner")
+            if not isinstance(unit.get("reviewed_paths"), list) or not unit["reviewed_paths"]:
+                errors.append(f"{p}.reviewed_paths: covered unit requires reviewed paths")
+            if not isinstance(unit.get("local_checks"), list) or not unit["local_checks"]:
+                errors.append(f"{p}.local_checks: covered unit requires checks")
     return errors

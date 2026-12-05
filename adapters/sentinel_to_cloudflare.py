@@ -1,12 +1,62 @@
-"""Translate Sentinel's canonical finding into a Cloudflare-shaped record."""
+"""Translate Sentinel findings into contract-valid Cloudflare findings."""
 from __future__ import annotations
 from typing import Any
 
-def sentinel_to_cloudflare(finding: dict[str, Any]) -> dict[str, Any]:
+from sentinel_core.cloudflare_validation import validate_cloudflare_findings
+
+
+def _trace_and_evidence(finding: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    trace: list[dict[str, Any]] = []
+    evidence: list[dict[str, Any]] = []
+    for item in finding.get("evidence", []):
+        path = item.get("path")
+        line = item.get("start_line")
+        if not isinstance(path, str) or not path.strip() or not isinstance(line, int) or line < 1:
+            continue
+        trace.append({"kind": "sink", "file": path, "line": line, "scope": finding["title"], "description": "Sentinel source-location evidence."})
+        evidence.append({"file": path, "line": line, "description": "Sentinel source-location evidence."})
+    if not trace:
+        raise ValueError("Sentinel finding needs at least one source-location evidence item for Cloudflare export")
+    return trace, evidence
+
+
+def sentinel_to_cloudflare(finding: dict[str, Any], *, details: dict[str, Any] | None = None) -> dict[str, Any]:
+    details = details or {}
     verdict = finding.get("verdict") or finding.get("status")
-    if verdict not in {"confirmed", "needs_validation", "rejected"}: raise ValueError("Sentinel finding has no audit verdict")
-    result: dict[str, Any] = {"verdict": verdict, "fingerprint": finding["fingerprint"], "title": finding["title"], "description": finding.get("summary", ""), "trace": [], "evidence": []}
-    if verdict == "confirmed": result.update({"root_cause": finding.get("summary", ""), "intended_behavior": "The stated security property is enforced.", "conditions": [], "execution": {"attacker_perspective": "See Sentinel evidence.", "payloads": [], "instructions": ["Use the approved local validation procedure."], "observed_result": finding.get("summary", "")}, "remediation": {"strategy": "See Sentinel remediation record."}, "severity": {"likelihood": {"score": finding.get("severity", "informational"), "reason": "Mapped from Sentinel confirmed record."}, "impact": {"score": finding.get("severity", "informational"), "reason": "Mapped from Sentinel confirmed record."}, "overall_severity": finding.get("severity", "informational")}, "confidence": {"score": finding.get("confidence", "high"), "reason": "Mapped from Sentinel independent validation."}})
-    elif verdict == "needs_validation": result.update({"claimed_root_cause": finding.get("summary", ""), "blockers": ["Sentinel record requires the approval/validation evidence recorded in its report."], "validation_plan": {"local": "Run the approved local validation plan."}})
-    else: result["reason"] = finding.get("summary", "Rejected by Sentinel independent validation.")
+    if verdict not in {"confirmed", "needs_validation", "rejected"}:
+        raise ValueError("Sentinel finding has no audit verdict")
+    trace, evidence = _trace_and_evidence(finding)
+    result: dict[str, Any] = {
+        "verdict": verdict,
+        "fingerprint": finding["fingerprint"],
+        "title": finding["title"],
+        "description": finding.get("summary", ""),
+        "trace": trace,
+        "evidence": evidence,
+    }
+    if verdict == "confirmed":
+        required = ("root_cause", "intended_behavior", "execution", "remediation", "severity", "confidence")
+        missing = [key for key in required if key not in details]
+        if missing:
+            raise ValueError("confirmed Cloudflare export requires details: " + ", ".join(missing))
+        result.update({key: details[key] for key in required})
+        execution = result["execution"]
+        if not isinstance(execution, dict) or not execution.get("payloads") or not execution.get("observed_result"):
+            raise ValueError("confirmed Cloudflare export requires execution payloads and observed_result")
+    elif verdict == "needs_validation":
+        for key in ("claimed_root_cause", "blockers"):
+            if key not in details:
+                raise ValueError(f"needs_validation Cloudflare export requires details: {key}")
+        result["claimed_root_cause"] = details["claimed_root_cause"]
+        result["blockers"] = details["blockers"]
+        result["validation_plan"] = details.get("validation_plan", {"local": "Use the approved Sentinel validation plan."})
+    else:
+        for key in ("claimed_root_cause", "reason"):
+            if key not in details:
+                raise ValueError(f"rejected Cloudflare export requires details: {key}")
+        result["claimed_root_cause"] = details["claimed_root_cause"]
+        result["reason"] = details["reason"]
+    errors = validate_cloudflare_findings([result])
+    if errors:
+        raise ValueError("Sentinel-to-Cloudflare conversion failed: " + "; ".join(errors))
     return result

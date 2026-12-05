@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 hardening follow-up
+
+- Reject in-process and environment-only sandbox attestations; require an externally supervised isolation receipt.
+- Enforce source/static authorization, artifact completeness, strict Cloudflare validation, independent verification provenance, and covered-unit evidence.
+- Preserve source locations with redacted evidence, require details for reverse exports, ship the `adapters` package, and separate upstream array and Sentinel object coverage ledgers.
+
 ## 2.0.0 — Governed Cloudflare audit engine
 
 - Vendored Cloudflare `security-audit-skill` at pinned commit `c1c8a8c1471069fb0e188eeaff69b8e8db6564a8` with MIT attribution.
