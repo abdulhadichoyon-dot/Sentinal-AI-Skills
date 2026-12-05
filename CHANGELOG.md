@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0 — Governed Cloudflare audit engine
+
+- Vendored Cloudflare `security-audit-skill` at pinned commit `c1c8a8c1471069fb0e188eeaff69b8e8db6564a8` with MIT attribution.
+- Added scope-gated engine wrapper, two-way schema adapters, and Node-free Cloudflare artifact validators.
+- Unified Cloudflare fresh verification with Sentinel's single Independent Validator.
+- Added eight-phase lifecycle, ten Cloudflare domain profiles, verdict/remediation-state governance, carry-forward requirements, and merge notes.
+
+## 1.0.1 — Verification and policy hardening
+
+Prior release history remains below.
 ## 1.0.1 — Verification and policy hardening
 
 - Removed the unsafe local self-asserted approval path. High-impact actions now remain blocked until an external trusted service verifies approver identity and the exact diff-bound approval.

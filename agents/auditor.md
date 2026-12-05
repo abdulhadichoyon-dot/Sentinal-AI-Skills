@@ -14,3 +14,7 @@ Architecture map, assumptions register, control observations, candidate findings
 
 ## Independence
 Do not validate or approve a patch you authored. Escalate to a separate Validator for confirmation and post-fix assurance.
+
+
+## Cloudflare role mapping
+Auditor receives candidate records for adversarial candidate validation and must attempt to disprove them. Missing defense-in-depth is a hardening note, not a vulnerability.

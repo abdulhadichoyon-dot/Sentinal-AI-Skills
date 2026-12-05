@@ -1,8 +1,8 @@
 {
   "name": "Sentinel AI Universal",
-  "version": "1.0.1",
-  "generated_at": "2026-12-04T17:48:33.938257+00:00",
-  "file_count": 163,
+  "version": "2.0.0",
+  "generated_at": "2026-12-05T14:44:27.095077+00:00",
+  "file_count": 192,
   "files": [
     {
       "path": ".github/workflows/validate.yml",
@@ -21,8 +21,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 2842,
-      "sha256": "9c8bc9c685e095c0ab320c1aecbb3d8a2f56694a4aaad4a902bf8480713399d5"
+      "size_bytes": 3441,
+      "sha256": "a1dee135cf49cd1f11e1c0f5b063cd066e51196a0548ab6e5d291ca876a70ab3"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -35,14 +35,19 @@
       "sha256": "cee831b1fbf7a87cbaab7c30391152fba7a854895d60a1d24cb0d3d072e6c73d"
     },
     {
+      "path": "MERGE-NOTES.md",
+      "size_bytes": 1399,
+      "sha256": "502224cb69de97f8569ed696900cf4df06b2215b6d4e8f158b66ccfb29869b2d"
+    },
+    {
       "path": "Makefile",
       "size_bytes": 141,
       "sha256": "49222ac01c32dffd12556ed2b2ace3a7547b46677e2000177d4c8472bbf6867f"
     },
     {
       "path": "README.md",
-      "size_bytes": 10112,
-      "sha256": "c580da11abda9f6f922f1623232a4ad7b8b5a8c8bd51869712183710ce20effb"
+      "size_bytes": 10839,
+      "sha256": "a28fbb73ce702086a893dd5631df8e20f2807b5a47fe449edf646814f16f9862"
     },
     {
       "path": "SECURITY.md",
@@ -51,23 +56,38 @@
     },
     {
       "path": "SKILL.md",
-      "size_bytes": 18494,
-      "sha256": "4a852384b802ddb200c2bd067a7f0966e3c311946d4151dfe83f65b6696898cf"
+      "size_bytes": 4243,
+      "sha256": "d66cf048ae6f192165d40aa39688120dc4cd21b66a81b824782217171983fc6d"
     },
     {
       "path": "THIRD-PARTY-NOTICES.md",
-      "size_bytes": 1110,
-      "sha256": "35ca39ec1076c906c5b41da91af8a95cd7069c20d52c5b845e938a56e1bf5ef5"
+      "size_bytes": 822,
+      "sha256": "515ce09e3c5510715f08cf1fd50510c40a925626324a59cd756160721a0f46bc"
+    },
+    {
+      "path": "adapters/__init__.py",
+      "size_bytes": 118,
+      "sha256": "254ca7718aba9ea987bd10fc5c22da9a8668fdb98ee0ccc8b41c6b35f21bca41"
+    },
+    {
+      "path": "adapters/cloudflare_to_sentinel.py",
+      "size_bytes": 1469,
+      "sha256": "c2340af71348ae23add188ccd836e89a2dd02d4f165c5dd862b08525527f98cf"
+    },
+    {
+      "path": "adapters/sentinel_to_cloudflare.py",
+      "size_bytes": 1841,
+      "sha256": "0566f7369ace7d8512accc98861b28353e90fcf3fad90a3ed6f0441ca12e2a03"
     },
     {
       "path": "agents/auditor.md",
-      "size_bytes": 980,
-      "sha256": "c8c6557f80619882a5e413717116f331df3f07390c650bdbc119675db7db6717"
+      "size_bytes": 1183,
+      "sha256": "84388f2d0be7a75789765265ae9a70c28a3dd4eaceff57265c6bf7b77db6f69e"
     },
     {
       "path": "agents/guardian.md",
-      "size_bytes": 1006,
-      "sha256": "b5ca466c4aae8c880e68305b118dfc027b6eeedc0d38b1ab403c2bad4ffec7af"
+      "size_bytes": 1168,
+      "sha256": "edda137320ddbce00eba499dd9ffee15da86a586341c517deab4b38920495587"
     },
     {
       "path": "agents/infrastructure.md",
@@ -76,23 +96,23 @@
     },
     {
       "path": "agents/parent-coordinator.md",
-      "size_bytes": 1231,
-      "sha256": "5aeb0277460561e861bbcab5b9cce013a3696d3c2cb1b50b69d4ec03079a5515"
+      "size_bytes": 1437,
+      "sha256": "6d49ac757dfd090d6acda03ec43091bbf0d477ce7f24411ee0d27462e5e9ccf2"
     },
     {
       "path": "agents/remediator.md",
-      "size_bytes": 1100,
-      "sha256": "02ce9b025ad24561a96945820408cdaf16c91c7e3b061da014505589cc2b45a1"
+      "size_bytes": 1282,
+      "sha256": "e543a2445c440452765cf57d7c4c8edd228299b9036961fa9dce89c7ce1eae8f"
     },
     {
       "path": "agents/scanner.md",
-      "size_bytes": 1043,
-      "sha256": "deaaa18ad4df6c9556efc67519b1c1332710237bc0f7a31c971433accf1f8995"
+      "size_bytes": 1181,
+      "sha256": "bb960779629f06a5c6ca51cc9b1c45b7e97b4f23fbdce3f6d367c3a2e8683d1a"
     },
     {
       "path": "agents/validator.md",
-      "size_bytes": 1053,
-      "sha256": "9f88df433d93a22d40e74317416cf46580beda3253a29bc916e88198d045525b"
+      "size_bytes": 1195,
+      "sha256": "569824f81607f483b5247127289beffdbe75adeaab69e9e7225675b2f6461a90"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -146,8 +166,8 @@
     },
     {
       "path": "docs/SECURITY-ARCHITECTURE.md",
-      "size_bytes": 4816,
-      "sha256": "bc7a5f975a3f5fec12a3128da0ad84fc1da69a945b63ba8564bca3a76f5a0101"
+      "size_bytes": 5684,
+      "sha256": "be9ea0544f49d5764c27d937b015a4e3e6f59049bc1f2a3cbb81736002a9f62a"
     },
     {
       "path": "docs/TEST-STRATEGY.md",
@@ -166,23 +186,23 @@
     },
     {
       "path": "domains/ai-llm.md",
-      "size_bytes": 1835,
-      "sha256": "81d804ba7716271cada8563a051d65bc2bb0d0c7b55bad734bde72a1c7922551"
+      "size_bytes": 12485,
+      "sha256": "2d75eb48deb00b08cc94c1854e8b1be5f60c733ca1208a3e040e72ee25cbca58"
     },
     {
       "path": "domains/api.md",
-      "size_bytes": 1897,
-      "sha256": "96e1a5216b5ad98532d7d26ba0fd6d3e32cec94468f91acaf8bb582db9ba3631"
+      "size_bytes": 9413,
+      "sha256": "bec69916ea27757d2543d3be25110736232d2392258f226f37533ce17734c658"
     },
     {
       "path": "domains/business-continuity-resilience.md",
-      "size_bytes": 1676,
-      "sha256": "e2b74b2e7558125f721fec64dfa188b67271673e17223c007fe1821c37b6291e"
+      "size_bytes": 9185,
+      "sha256": "cf4ea62b65f96ee660f5ba6ed465dc2b57d0077dc4fe45dd86f06a70dd12a2d0"
     },
     {
       "path": "domains/cloud.md",
-      "size_bytes": 1791,
-      "sha256": "8fe782a501d0b2e82e8c84108447296c83d27b5001487531942863c38a661e9e"
+      "size_bytes": 10115,
+      "sha256": "8dcc8e7079961f3d2cebccc6874e0d90bd2d8a046a8d0bf4d61bd5ea32b59a96"
     },
     {
       "path": "domains/containers-orchestration.md",
@@ -196,8 +216,8 @@
     },
     {
       "path": "domains/data-privacy.md",
-      "size_bytes": 1711,
-      "sha256": "19753db43825997792cac8cde31ca3831f44acf2623573e65db3d3390487a947"
+      "size_bytes": 9542,
+      "sha256": "77734316b177146af5efc52194ebda18714e9e387e08c717d90856244e908d72"
     },
     {
       "path": "domains/database-storage.md",
@@ -206,8 +226,8 @@
     },
     {
       "path": "domains/desktop-software.md",
-      "size_bytes": 1748,
-      "sha256": "3120eb46817383dfe0bf7d8160eefd094bad0c6c30a424411f61f382f70251e7"
+      "size_bytes": 10520,
+      "sha256": "56749230cd8ade30783c3d0e11ef261e146e06de35ff39df441707f7d9ad73f5"
     },
     {
       "path": "domains/governance-risk-compliance.md",
@@ -226,8 +246,8 @@
     },
     {
       "path": "domains/mobile.md",
-      "size_bytes": 1856,
-      "sha256": "14ccc1577185366167fb7bdef088567ef1a37fadef18ec96bfb872267b0e07fb"
+      "size_bytes": 10483,
+      "sha256": "61de9ed44205006945e4845527b426c7583409c61d29a3da02595a61a4852b24"
     },
     {
       "path": "domains/network.md",
@@ -236,8 +256,8 @@
     },
     {
       "path": "domains/os-server.md",
-      "size_bytes": 1726,
-      "sha256": "17b50d52d4599a9a8a157d4ebb0442849e2b29220fb786f2a3e65d3bd83273e8"
+      "size_bytes": 12272,
+      "sha256": "2df5c3dbf20182fa925aed5e20231b811f6f44ba6039f8424ba6800b746f8251"
     },
     {
       "path": "domains/ot-industrial.md",
@@ -256,13 +276,13 @@
     },
     {
       "path": "domains/software-supply-chain.md",
-      "size_bytes": 1847,
-      "sha256": "1eef221d6e1c11891a1879d199e33af0702aa27eb76c0838a5ea04ca2eec84e7"
+      "size_bytes": 9138,
+      "sha256": "accb4748e05e4cfe6b760bc48a4f75baa8a1a271099f5fb42cb50fe140140901"
     },
     {
       "path": "domains/web-application.md",
-      "size_bytes": 2012,
-      "sha256": "d8dc38f1f2d34b87f1fcb312d1180c27790e5395db830386dd2b194740918913"
+      "size_bytes": 14345,
+      "sha256": "a03a1f03539a8fe633db43d08f6b6a431aa23b2de95b69c3ca2e663c7a539c23"
     },
     {
       "path": "examples/README.md",
@@ -291,8 +311,8 @@
     },
     {
       "path": "integrations/cloudflare-security-audit/README.md",
-      "size_bytes": 3277,
-      "sha256": "320aa634e32bf57d56b2e9f64007e9583f22f8ab6417c73c64ad880ad99ab17b"
+      "size_bytes": 1779,
+      "sha256": "f01f0919317cf78530af6c7f8b64d41ed349d5c2fdb711d22abda2c41675a2f3"
     },
     {
       "path": "integrations/tool-adapters/IMPORT-ONLY-ADAPTERS.md",
@@ -552,7 +572,7 @@
     {
       "path": "pyproject.toml",
       "size_bytes": 667,
-      "sha256": "4fab8c2e0685a5fa6342c06e3cc2536f84574193c5d256410ebd83fe4271b2fa"
+      "sha256": "f02aba23f39eb16680db1692e3e5408d44a61adf945b2d92fd962e5ff224165b"
     },
     {
       "path": "schemas/agent-task.schema.json",
@@ -581,8 +601,8 @@
     },
     {
       "path": "schemas/finding.schema.json",
-      "size_bytes": 2644,
-      "sha256": "526fb99c97c6c391142d389b3326996e8a8ac9d9cc395a6cd1565c9378c9a66d"
+      "size_bytes": 2760,
+      "sha256": "cda06ba6cc86ec95a2f1a2bd64628010a11fa387fe91884a31612c173c08992c"
     },
     {
       "path": "schemas/knowledge-source-registry.schema.json",
@@ -621,8 +641,8 @@
     },
     {
       "path": "sentinel_core/__init__.py",
-      "size_bytes": 89,
-      "sha256": "2f790256b4bcde3a14110bf7905be701722654dcd2dca52ac82b4ac84f634c89"
+      "size_bytes": 22,
+      "sha256": "ffb3a541d6d590ae2369dd022dda48d20ad3fb31006feaa01661f9985cc35e20"
     },
     {
       "path": "sentinel_core/__main__.py",
@@ -650,6 +670,11 @@
       "sha256": "6659c841c0c6538a44d5ed984650437465725747a62e7764a0fa1d3c79a8b25c"
     },
     {
+      "path": "sentinel_core/cloudflare_validation.py",
+      "size_bytes": 4461,
+      "sha256": "53a252fe4fd96ef3c943eb23cac8ef4b11b53b01a195912a6c5ba75a2567c9c1"
+    },
+    {
       "path": "sentinel_core/coverage.py",
       "size_bytes": 2421,
       "sha256": "aa0457cedb17197570ffc2674d34917b80b6fb55c598ac43af03787765327ff3"
@@ -658,6 +683,11 @@
       "path": "sentinel_core/doctor.py",
       "size_bytes": 1226,
       "sha256": "bddab5759168b28e4cf232e600b5368a819bec038a7f470bb996536bbaef0c5d"
+    },
+    {
+      "path": "sentinel_core/engine.py",
+      "size_bytes": 2827,
+      "sha256": "1fcb9416a339063c56809c4ab5628a5371bd2ef51d159cf1cb809d0ccf4a0ff8"
     },
     {
       "path": "sentinel_core/imports.py",
@@ -696,8 +726,8 @@
     },
     {
       "path": "sentinel_core/validate.py",
-      "size_bytes": 15052,
-      "sha256": "9d703824bf30474c2ed4238b72f225c49fcf1e38349e9e443d08d6615f40ece7"
+      "size_bytes": 15393,
+      "sha256": "d92456b57d4573606009e523c0c783c92e25beedf7d51d3bd2ede1ba1e2f24b7"
     },
     {
       "path": "tests/test_authorization_and_audit.py",
@@ -708,6 +738,11 @@
       "path": "tests/test_cli.py",
       "size_bytes": 3981,
       "sha256": "d85506e5d6a15d9fbe3319457abf4d04a605ccad3f91f1d350b0e01144202f7e"
+    },
+    {
+      "path": "tests/test_cloudflare_merge.py",
+      "size_bytes": 6835,
+      "sha256": "e59453691f11366016a7eb3edde671e7eff1d3a7ec7ef25bf04c0a006f3fd927"
     },
     {
       "path": "tests/test_coverage.py",
@@ -755,6 +790,116 @@
       "sha256": "ddffa174afdb79805f2057470a203db083a777dda118ac6e2b34c96d4c9c5bf6"
     },
     {
+      "path": "third_party/cloudflare-security-audit/AI-AND-LLM.md",
+      "size_bytes": 10617,
+      "sha256": "7335a95c43554eadefcf03ece639291bb0e038c398a179299e3887ffe06bd2ef"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/ATTACK-CLASSES.md",
+      "size_bytes": 15695,
+      "sha256": "3ee4f00c6e8c9dcf6dd02dd5ac2a4ceb322e2085f3e9fbe79cf0c6330bc7ef83"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/CLIENT-SIDE.md",
+      "size_bytes": 8594,
+      "sha256": "613f6b98f86083e045525c5b60154ffdab122bac35f1e05eb17488e6e453370c"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/CLOUD-AND-DEPLOYMENT.md",
+      "size_bytes": 8291,
+      "sha256": "3c80f3088be22345e07b057c056d6ed99fe2b0304f794398964f7ccd5a496ca3"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+      "size_bytes": 7798,
+      "sha256": "307dcb3e24d292715c4a041190e7bb135646a37eb6187619ae01d000a634a4ad"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+      "size_bytes": 8739,
+      "sha256": "58eae8ee0ca6a46611c501ec5a3ab47fdff88dd7db0d8d74789bbf8bb19d8cb2"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/HUNTING.md",
+      "size_bytes": 22446,
+      "sha256": "71c121decea1322c47c718f6e110f1a892980bb4266bd7ac55ef043a213ade09"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/LICENSE",
+      "size_bytes": 1078,
+      "sha256": "e598e694aa506650c7192d5ea3be0e50aca0d356ea00551c53429f0b01eb6391"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/MEMORY-SAFETY-AND-BINARY.md",
+      "size_bytes": 10513,
+      "sha256": "7c8b0dccfb35315cca2455509674d49632b2fe37e1f3aac16c1a496a7e9924a7"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/PROTOCOLS-RPC-AND-MESSAGING.md",
+      "size_bytes": 7483,
+      "sha256": "8b73816fa5b3697c9c40977f0c836b40f01d6e81929ff2720fe83ce089e9a619"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/RECONNAISSANCE.md",
+      "size_bytes": 15902,
+      "sha256": "02ca887aca84de8ae137f1891bd2f0a54f28d3fa6da92a27f54734382b3381a2"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+      "size_bytes": 7476,
+      "sha256": "4326fab5c92a0b4c420a70196254040105cd794026562130b59bf1a6db3e4baa"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/SKILL.md",
+      "size_bytes": 22026,
+      "sha256": "5e3e96a1e438d8f35fef0a1e38f02d4f00e2bdf910401b7dfe00e6779c6dac85"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/SUPPLY-CHAIN-AND-RELEASE.md",
+      "size_bytes": 7258,
+      "sha256": "f372e919940e335468ba1ae09f99026c3986a345f7fe26f8068f132e199f52a5"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/VALIDATION-AND-REPORTING.md",
+      "size_bytes": 17843,
+      "sha256": "b892470cb89bb31f33403e050d4bdfbe2cdaef940ade1496fa65e32b2e129449"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/VENDOR.md",
+      "size_bytes": 438,
+      "sha256": "1e3fb3321809553c102aab998615a88321ee76b16f387725f38cacafeb3dd993"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/WEB-PROTOCOL-AND-AUTH.md",
+      "size_bytes": 12300,
+      "sha256": "4f3066dffa23c5635859187be9b96c32f2aff29a688186b91ff0c63e47d62b5c"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/report-schema.json",
+      "size_bytes": 14494,
+      "sha256": "6575c9de4a62255699ea052ebf9a49ebfb373a32891bcd89af6f55cc84b35519"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/validate-coverage-ledger.cjs",
+      "size_bytes": 33522,
+      "sha256": "2eb280bd2e33c002916f86db9b29f9edfedb6454e5db973c766290465b868ac8"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/validate-coverage-ledger.test.cjs",
+      "size_bytes": 28483,
+      "sha256": "cfb9df26b03469a4279a70e7664a2a5434dd6f8c2c204e91f9b0aeb9dd71e648"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/validate-findings.cjs",
+      "size_bytes": 28806,
+      "sha256": "e85f232e36bfac0f866f244da50376692d6b45c690beadcb00608b0e6c8b5283"
+    },
+    {
+      "path": "third_party/cloudflare-security-audit/validate-findings.test.cjs",
+      "size_bytes": 26384,
+      "sha256": "b92001117a92c4161d43777a0ba2fa182a8a4d97f2304cc8c0cee5331497b73b"
+    },
+    {
       "path": "tools/TOOL-REGISTRY.yaml",
       "size_bytes": 2312,
       "sha256": "a52551fc4c92c1d706328dc492da69a8603e18fe851e0c371b7c5242a2b24243"
@@ -781,13 +926,13 @@
     },
     {
       "path": "workflows/independent-verification.md",
-      "size_bytes": 575,
-      "sha256": "ec3fa682513f4bd8506ee70bfb09381df3fd3c7ba388ac5a977a4d8e2a5ea914"
+      "size_bytes": 733,
+      "sha256": "aa0ff0dfb47c4f9c891682cc63547d8707e5cfc8ad14680b1b2442ffb8ed3ea5"
     },
     {
       "path": "workflows/intake-and-scope.md",
-      "size_bytes": 851,
-      "sha256": "b379fffe93fa5c9de84c68fa67efa88f66ec95335f205464f1d3c262aaa4666f"
+      "size_bytes": 969,
+      "sha256": "d8a6a847a786c39e57342ba280fb49d2c7ab9f0754b20e25fe78889ca2b6a917"
     },
     {
       "path": "workflows/knowledge-refresh.md",

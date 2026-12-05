@@ -9,3 +9,7 @@
 7. Stop if ownership, scope, method or authorization evidence is missing.
 
 Output: scope record, allowed method list, exclusions, run ID and explicit stop conditions.
+
+
+## Cloudflare gate
+A `run full audit` request dispatches only to the vendored engine after `validate-scope` passes.

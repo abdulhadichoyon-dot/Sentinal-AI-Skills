@@ -14,3 +14,7 @@ Validation decision, security property tested, exact source ref, evidence, tests
 
 ## Status mapping
 Use `confirmed` only when the claim is corroborated; `needs_validation` when decisive evidence is missing; `rejected` with a reason when disproven; `verified_fixed` only after independent post-change verification tied to the exact patch and source ref.
+
+
+## Cloudflare role mapping
+Cloudflare's fresh verifier is Sentinel's single Independent Validator. Do not launch a duplicate verifier path.

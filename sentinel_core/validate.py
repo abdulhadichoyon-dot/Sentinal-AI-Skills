@@ -26,6 +26,7 @@ VALID_STATUSES = {
     'candidate','confirmed','needs_validation','rejected','duplicate','accepted_risk',
     'fixed_pending_verification','verified_fixed','regressed'
 }
+VALID_VERDICTS = {'confirmed', 'needs_validation', 'rejected'}
 
 
 def validate_findings(records: list[dict]) -> list[str]:
@@ -56,6 +57,11 @@ def validate_findings(records: list[dict]) -> list[str]:
                 errors.append(f'{prefix}: created_at must be a valid ISO-8601 timestamp')
         if item.get('status') not in VALID_STATUSES:
             errors.append(f'{prefix}: invalid status')
+        if 'verdict' in item:
+            if item.get('verdict') not in VALID_VERDICTS:
+                errors.append(f'{prefix}: invalid verdict')
+            elif item.get('status') != item.get('verdict'):
+                errors.append(f'{prefix}: verdict must match status')
         if item.get('confidence') not in {'low','medium','high'}:
             errors.append(f'{prefix}: invalid confidence')
         fp = item.get('fingerprint')

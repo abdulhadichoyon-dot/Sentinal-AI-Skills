@@ -14,3 +14,7 @@ Drift/incident candidates, provenance, affected approved assets, urgency rationa
 
 ## Stop conditions
 Unauthorized telemetry, personal data beyond approved purpose, missing retention/owner policy, suspected compromise of Sentinel itself, or a request for autonomous high-impact response.
+
+
+## Cloudflare role mapping
+Guardian checks diff-hash-bound approval and independent post-fix verification; it cannot authorize scope expansion or live probing.
