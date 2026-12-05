@@ -1,14 +1,80 @@
-"""Translate one Cloudflare-shaped finding into Sentinel's canonical record."""
+"""Translate verified Cloudflare artifacts into Sentinel records without importing raw prose."""
 from __future__ import annotations
 from datetime import datetime, timezone
 import hashlib
 from typing import Any
 
-def cloudflare_to_sentinel(finding: dict[str, Any], *, asset_id: str, source_ref: str) -> dict[str, Any]:
+from sentinel_core.validate import validate_findings
+
+VERDICTS = {"confirmed", "needs_validation", "rejected"}
+
+
+def _source_evidence(item: dict[str, Any], source_ref: str) -> dict[str, Any]:
+    """Retain location metadata, never runner-controlled evidence prose."""
+    path = item.get("file")
+    line = item.get("line")
+    if not isinstance(path, str) or not path.strip() or not isinstance(line, int) or line < 1:
+        raise ValueError("Cloudflare evidence requires a non-empty file and positive line")
+    return {
+        "kind": "source_location",
+        "description": "Cloudflare source evidence imported; original prose withheld pending Sentinel review.",
+        "source_ref": source_ref,
+        "path": path,
+        "start_line": line,
+        "end_line": line,
+        "redacted": True,
+    }
+
+
+def cloudflare_to_sentinel(
+    finding: dict[str, Any], *, asset_id: str, source_ref: str,
+    verification: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     verdict = finding.get("verdict")
-    if verdict not in {"confirmed", "needs_validation", "rejected"}: raise ValueError("unsupported Cloudflare verdict")
+    if verdict not in VERDICTS:
+        raise ValueError("unsupported Cloudflare verdict")
+    if verdict == "confirmed":
+        if not isinstance(verification, dict) or verification.get("independent") is not True or not isinstance(verification.get("validator_id"), str) or not verification["validator_id"].strip():
+            raise ValueError("confirmed Cloudflare findings require an independent verification record")
     fingerprint = hashlib.sha256(str(finding["fingerprint"]).encode()).hexdigest()
-    evidence = [{"kind": "source", "description": item.get("description", "Cloudflare evidence"), "source_ref": source_ref, "redacted": True} for item in finding.get("evidence", [])]
-    record = {"id": f"cf-{fingerprint[:16]}", "fingerprint": fingerprint, "title": finding["title"], "summary": finding.get("description", ""), "status": verdict, "verdict": verdict, "confidence": "high" if verdict == "confirmed" else "medium", "asset_id": asset_id, "source_ref": source_ref, "evidence": evidence, "created_at": datetime.now(timezone.utc).isoformat(), "tool_provenance": {"tool_id": "cloudflare-security-audit", "rule_id": finding["fingerprint"]}, "validator": {"independent": True, "validator_id": "cloudflare-fresh-verifier"} if verdict == "confirmed" else None, "remediation_ref": None}
-    if verdict == "confirmed": record["severity"] = finding.get("severity", {}).get("overall_severity", "informational")
+    evidence = [_source_evidence(item, source_ref) for item in finding.get("evidence", [])]
+    record = {
+        "id": f"cf-{fingerprint[:16]}",
+        "fingerprint": fingerprint,
+        "title": finding["title"],
+        "summary": finding.get("description", ""),
+        "status": verdict,
+        "verdict": verdict,
+        "confidence": "high" if verdict == "confirmed" else "medium",
+        "asset_id": asset_id,
+        "source_ref": source_ref,
+        "evidence": evidence,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "tool_provenance": {"tool_id": "cloudflare-security-audit", "rule_id": finding["fingerprint"]},
+        "validator": verification if verdict == "confirmed" else None,
+        "remediation_ref": None,
+    }
+    if verdict == "confirmed":
+        record["severity"] = finding["severity"]["overall_severity"]
+    errors = validate_findings([record])
+    if errors:
+        raise ValueError("Cloudflare-to-Sentinel conversion failed: " + "; ".join(errors))
     return record
+
+
+def cloudflare_ledger_to_sentinel(ledger: list[dict[str, Any]], *, run_id: str) -> dict[str, Any]:
+    """Convert the upstream array ledger into Sentinel's canonical object ledger."""
+    units = []
+    for item in ledger:
+        units.append({
+            "unit_id": item["coverage_id"],
+            "domain": item["attack_class"],
+            "component": item["subsystem"],
+            "trust_boundary": item["boundary"],
+            "control_family": item["attack_class"],
+            "state": "covered" if item["status"] in {"covered", "candidate"} else item["status"],
+            "reason": "; ".join(item.get("unresolved", [])) or "Cloudflare coverage unit imported.",
+            "owner": item.get("agent_id"),
+            "evidence_refs": item.get("reviewed_paths", []),
+        })
+    return {"run_id": run_id, "generated_at": datetime.now(timezone.utc).isoformat(), "units": units}

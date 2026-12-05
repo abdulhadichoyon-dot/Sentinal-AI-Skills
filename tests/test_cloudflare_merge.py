@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from adapters.cloudflare_to_sentinel import cloudflare_to_sentinel
+from adapters.sentinel_to_cloudflare import sentinel_to_cloudflare
 from sentinel_core.cloudflare_validation import validate_cloudflare_coverage_ledger, validate_cloudflare_findings
 from sentinel_core.engine import run_cloudflare_audit
 
@@ -89,10 +90,68 @@ class CloudflareMergeTests(unittest.TestCase):
         findings = findings_fixture()
         self.assertEqual(validate_cloudflare_findings(findings), [])
         self.assertEqual(validate_cloudflare_coverage_ledger(ledger_fixture()), [])
-        records = [cloudflare_to_sentinel(item, asset_id="asset", source_ref="commit:test") for item in findings]
+        verification = {"a-confirmed": {"independent": True, "validator_id": "reviewer-1"}}
+        records = [cloudflare_to_sentinel(item, asset_id="asset", source_ref="commit:test", verification=verification.get(item["fingerprint"])) for item in findings]
         self.assertEqual([r["verdict"] for r in records], ["confirmed", "needs_validation", "rejected"])
         self.assertEqual([r["status"] for r in records], ["confirmed", "needs_validation", "rejected"])
         self.assertEqual(records[0]["validator"]["independent"], True)
+
+    def test_confirmed_import_requires_verification_and_preserves_locations(self):
+        with self.assertRaisesRegex(ValueError, "independent verification"):
+            cloudflare_to_sentinel(findings_fixture()[0], asset_id="asset", source_ref="commit:test")
+        record = cloudflare_to_sentinel(
+            findings_fixture()[0], asset_id="asset", source_ref="commit:test",
+            verification={"independent": True, "validator_id": "reviewer-1"},
+        )
+        self.assertEqual(record["evidence"][0]["kind"], "source_location")
+        self.assertEqual(record["evidence"][0]["path"], "src/app.py")
+        self.assertEqual(record["evidence"][0]["start_line"], 10)
+        self.assertNotIn("Input enters", record["evidence"][0]["description"])
+
+    def test_reverse_export_requires_details_and_maps_locations(self):
+        source = {
+            "fingerprint": "a" * 64, "title": "Confirmed issue", "status": "confirmed", "verdict": "confirmed",
+            "summary": "A source-grounded issue.", "severity": "medium", "confidence": "high",
+            "evidence": [{"kind": "source_location", "description": "redacted", "source_ref": "commit:test", "path": "src/app.py", "start_line": 10, "redacted": True}],
+        }
+        with self.assertRaisesRegex(ValueError, "requires details"):
+            sentinel_to_cloudflare(source)
+        exported = sentinel_to_cloudflare(source, details={
+            "root_cause": "Missing check.", "intended_behavior": "Check ownership.",
+            "execution": {"attacker_perspective": "fixture user", "payloads": ["id"], "instructions": ["submit"], "observed_result": "protected object changed"},
+            "remediation": {"strategy": "Add the check."},
+            "severity": {"likelihood": {"score": "medium", "reason": "reachable"}, "impact": {"score": "medium", "reason": "limited"}, "overall_severity": "medium"},
+            "confidence": {"score": "high", "reason": "independent source review"},
+        })
+        self.assertEqual(exported["trace"][0]["file"], "src/app.py")
+        self.assertEqual(exported["evidence"][0]["line"], 10)
+
+    def test_native_validator_rejects_incomplete_findings_and_covered_units(self):
+        incomplete = findings_fixture()[1].copy(); incomplete.pop("validation_plan")
+        self.assertTrue(validate_cloudflare_findings([incomplete]))
+        covered = ledger_fixture()[0].copy(); covered["status"] = "covered"; covered["agent_id"] = None; covered["reviewed_paths"] = []; covered["local_checks"] = []
+        self.assertTrue(validate_cloudflare_coverage_ledger([covered]))
+
+    def test_runner_method_and_artifact_gates(self):
+        class Runner:
+            sandbox_receipt = {
+                "verification_method": "external-supervisor", "supervisor_id": "test-supervisor", "signature": "signed",
+                "os_enforced": True, "network_isolated": True, "unprivileged": True, "no_host_sockets": True,
+                "no_credentials": True, "resource_limits": True, "read_only_target": True, "scratch_only": True, "cleanup_guaranteed": True,
+            }
+            def run(self, **kwargs):
+                return {"findings": [], "coverage_ledger": ledger_fixture(), "report": "# report", "source_ref": "commit:test", "verification_records": {}}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            report_only = scope_for(root); report_only["methods"] = ["owner_report_import"]
+            with self.assertRaisesRegex(ValueError, "source_review or static_analysis"):
+                run_cloudflare_audit(report_only, root, runner=Runner())
+            result = run_cloudflare_audit(scope_for(root), root, runner=Runner())
+            self.assertEqual(result["status"], "completed")
+            self.assertIn("cloudflare-coverage-ledger.json", result["artifacts"])
+            broken = Runner()
+            broken.run = lambda **kwargs: {"findings": [], "report": "# report", "source_ref": "commit:test", "verification_records": {}}
+            self.assertEqual(run_cloudflare_audit(scope_for(root), root, runner=broken)["status"], "incomplete")
 
     def test_preserved_node_validators_accept_engine_shaped_artifacts(self):
         if not shutil_which("node"):
