@@ -1,0 +1,27 @@
+{
+  "run_id": "run-example-001",
+  "units": [
+    {
+      "unit_id": "web-routes-authz",
+      "domain": "web-application",
+      "component": "server routes",
+      "trust_boundary": "browser to application server",
+      "control_family": "authorization",
+      "state": "planned",
+      "reason": "review route handlers and object ownership checks",
+      "owner": "auditor",
+      "evidence_refs": []
+    },
+    {
+      "unit_id": "third-party-live",
+      "domain": "network",
+      "component": "external service",
+      "trust_boundary": "outside authorized repository",
+      "control_family": "network exposure",
+      "state": "out_of_scope",
+      "reason": "not covered by authorization",
+      "owner": null,
+      "evidence_refs": []
+    }
+  ]
+}

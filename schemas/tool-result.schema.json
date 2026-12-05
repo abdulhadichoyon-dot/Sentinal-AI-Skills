@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentinel.invalid/schemas/tool-result.schema.json",
+  "title": "Tool Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tool_id",
+    "tool_version",
+    "adapter_version",
+    "status",
+    "target_ref",
+    "report_digest",
+    "imported_at"
+  ],
+  "properties": {
+    "tool_id": {
+      "type": "string"
+    },
+    "tool_version": {
+      "type": "string"
+    },
+    "adapter_version": {
+      "type": "string"
+    },
+    "ruleset_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "database_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "partial",
+        "failed",
+        "rejected"
+      ]
+    },
+    "target_ref": {
+      "type": "string"
+    },
+    "report_digest": {
+      "type": "string"
+    },
+    "imported_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

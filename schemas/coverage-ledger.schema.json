@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentinel.invalid/schemas/coverage-ledger.schema.json",
+  "title": "Coverage Ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "units"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "unit_id",
+          "domain",
+          "component",
+          "state",
+          "reason"
+        ],
+        "properties": {
+          "unit_id": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "component": {
+            "type": "string"
+          },
+          "trust_boundary": {
+            "type": "string"
+          },
+          "control_family": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "planned",
+              "in_progress",
+              "covered",
+              "partial",
+              "blocked",
+              "deferred",
+              "out_of_scope",
+              "not_applicable"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

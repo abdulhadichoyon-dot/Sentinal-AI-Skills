@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentinel.invalid/schemas/evidence.schema.json",
+  "title": "Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "description",
+    "source_ref",
+    "redacted"
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "source_location",
+        "tool_report",
+        "test_result",
+        "configuration",
+        "architecture",
+        "manual_review",
+        "local_static_heuristic"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "source_ref": {
+      "type": "string"
+    },
+    "path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "start_line": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "end_line": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "artifact_digest": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "redacted": {
+      "type": "boolean",
+      "const": true
+    }
+  }
+}

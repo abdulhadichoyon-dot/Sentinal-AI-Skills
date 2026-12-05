@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentinel.invalid/schemas/agent-task.schema.json",
+  "title": "Agent Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "agent_role",
+    "scope_ref",
+    "source_ref",
+    "allowed_inputs",
+    "output_schema",
+    "scratch_id",
+    "budget_seconds"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "agent_role": {
+      "enum": [
+        "scanner",
+        "auditor",
+        "infrastructure",
+        "remediator",
+        "validator",
+        "guardian"
+      ]
+    },
+    "scope_ref": {
+      "type": "string"
+    },
+    "source_ref": {
+      "type": "string"
+    },
+    "allowed_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "output_schema": {
+      "type": "string"
+    },
+    "scratch_id": {
+      "type": "string"
+    },
+    "budget_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7200
+    },
+    "write_permission": {
+      "enum": [
+        "scratch_only",
+        "patch_branch_after_approval"
+      ]
+    }
+  }
+}

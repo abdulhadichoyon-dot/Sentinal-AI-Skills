@@ -1,0 +1,160 @@
+openapi: 3.1.0
+info:
+  title: Sentinel AI API
+  version: 1.0.1
+  description: >-
+    Target hosted API contract only. The v1.0.1 FastAPI demo does not implement
+    production authentication, tenant isolation, persistent storage, scanner
+    execution, approvals or worker orchestration. Its static demo acknowledgement
+    header is not authentication and must never be used on a public network.
+servers:
+  - url: https://api.example.invalid/v1
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      security: []
+      summary: Health check
+      responses:
+        '200': {description: Healthy control plane}
+  /scopes:
+    post:
+      summary: Register a time-bounded authorization scope
+      operationId: createScope
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AuthorizationScopeRequest'}
+      responses:
+        '201': {description: Scope recorded}
+        '400': {description: Invalid scope}
+        '403': {description: Not authorized}
+  /runs:
+    post:
+      summary: Create a scoped assessment run
+      operationId: createRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RunRequest'}
+      responses:
+        '202': {description: Run accepted}
+        '403': {description: Scope does not authorize source review}
+        '409': {description: Scope expired or conflicting}
+    get:
+      summary: List tenant-visible runs
+      responses:
+        '200': {description: Runs visible to caller}
+  /runs/{runId}:
+    get:
+      summary: Get run state
+      parameters:
+        - {in: path, name: runId, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200': {description: Run state}
+        '404': {description: Not found}
+  /runs/{runId}/findings:
+    get:
+      summary: List findings
+      parameters:
+        - {in: path, name: runId, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200': {description: Finding records}
+  /approvals:
+    post:
+      summary: Submit a diff-bound human approval envelope
+      description: >-
+        The authenticated actor identity is derived from the access token, never
+        trusted from a request field. The service must verify the signature
+        against a trusted approver key and bind the approval to the exact scope,
+        target, source ref, branch, action, diff digest and expiry.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Approval'}
+      responses:
+        '201': {description: Approval recorded after independent signature and authority verification}
+        '403': {description: Approver lacks authority or signature verification failed}
+  /reports/{runId}:
+    get:
+      summary: Retrieve a redacted report
+      parameters:
+        - {in: path, name: runId, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200': {description: Report document}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    AuthorizationScopeRequest:
+      type: object
+      additionalProperties: false
+      required: [asset_id, owner, authorizer, methods, in_scope_paths, valid_from, valid_until, evidence_ref]
+      properties:
+        asset_id: {type: string, minLength: 1, maxLength: 255}
+        owner: {type: string, minLength: 1, maxLength: 255}
+        authorizer: {type: string, minLength: 1, maxLength: 255}
+        methods:
+          type: array
+          minItems: 1
+          maxItems: 5
+          uniqueItems: true
+          items: {type: string, enum: [source_review, static_analysis, local_fixture_tests, owner_report_import, passive_telemetry_review]}
+        in_scope_paths:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: {type: string, minLength: 1}
+          description: Relative paths only; absolute paths and parent traversal are rejected.
+        exclusions:
+          type: array
+          maxItems: 100
+          items: {type: string, minLength: 1}
+        valid_from: {type: string, format: date-time}
+        valid_until: {type: string, format: date-time}
+        evidence_ref: {type: string, minLength: 1, maxLength: 2048}
+    RunRequest:
+      type: object
+      additionalProperties: false
+      required: [scope_id, source_ref, profile, domains]
+      properties:
+        scope_id: {type: string, format: uuid}
+        source_ref: {type: string, minLength: 1, maxLength: 255}
+        profile: {type: string, enum: [quick, standard, deep]}
+        domains:
+          type: array
+          minItems: 1
+          maxItems: 20
+          uniqueItems: true
+          items:
+            type: string
+            enum: [web-application, api, mobile, desktop-software, database-storage, cloud, network, containers-orchestration, os-server, ai-llm, iot, ot-industrial, cryptography-key-management, identity-access-management, software-supply-chain, security-operations, data-privacy, governance-risk-compliance, business-continuity-resilience, physical-environmental]
+    Approval:
+      type: object
+      additionalProperties: false
+      required: [approval_id, scope_id, asset_id, target_ref, source_ref, branch, diff_sha256, action, reason, expires_at, signature_envelope]
+      properties:
+        approval_id: {type: string, minLength: 1}
+        scope_id: {type: string, minLength: 1}
+        asset_id: {type: string, minLength: 1}
+        target_ref: {type: string, minLength: 1}
+        source_ref: {type: string, minLength: 1}
+        branch: {type: string, minLength: 1}
+        diff_sha256: {type: string, pattern: '^[a-f0-9]{64}$'}
+        action: {type: string, enum: [patch_proposal, apply_patch, dependency_upgrade, configuration_change, database_migration, identity_change, network_change, production_change, secret_rotation, cryptographic_migration, deploy, rollback]}
+        reason: {type: string, minLength: 10, maxLength: 2000}
+        expires_at: {type: string, format: date-time}
+        signature_envelope:
+          type: object
+          additionalProperties: false
+          required: [algorithm, key_id, signature]
+          properties:
+            algorithm: {type: string, enum: [Ed25519, ES256, RS256]}
+            key_id: {type: string, minLength: 1}
+            signature: {type: string, minLength: 1}

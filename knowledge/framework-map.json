@@ -1,0 +1,199 @@
+{
+  "version": "1.0.1",
+  "principle": "Mappings are navigational and many-to-many; not proof of compliance.",
+  "maps": [
+    {
+      "domain": "web-application",
+      "frameworks": [
+        "OWASP ASVS",
+        "OWASP Top 10",
+        "OWASP WSTG",
+        "CWE"
+      ],
+      "source_ids": [
+        "owasp-asvs",
+        "owasp-top10-2025",
+        "owasp-wstg",
+        "mitre-cwe",
+        "ietf-tls-bcp",
+        "semgrep"
+      ]
+    },
+    {
+      "domain": "api",
+      "frameworks": [
+        "OWASP API Security Top 10",
+        "OWASP ASVS",
+        "CWE"
+      ],
+      "source_ids": [
+        "owasp-api-top10",
+        "owasp-asvs",
+        "mitre-cwe",
+        "ietf-tls-bcp",
+        "semgrep"
+      ]
+    },
+    {
+      "domain": "mobile",
+      "frameworks": [
+        "OWASP MASVS",
+        "OWASP MASTG",
+        "CWE"
+      ],
+      "source_ids": [
+        "owasp-masvs",
+        "owasp-mastg-2",
+        "owasp-maswe-1",
+        "mitre-cwe"
+      ]
+    },
+    {
+      "domain": "cloud",
+      "frameworks": [
+        "CIS Controls",
+        "CSA CCM",
+        "NIST CSF 2.0"
+      ],
+      "source_ids": [
+        "cis-controls",
+        "csa-ccm-4.1",
+        "nist-csf-2",
+        "nist-sp800-207"
+      ]
+    },
+    {
+      "domain": "software-supply-chain",
+      "frameworks": [
+        "NIST SSDF",
+        "SLSA",
+        "OpenSSF Scorecard",
+        "SPDX/CycloneDX"
+      ],
+      "source_ids": [
+        "nist-ssdf",
+        "slsa",
+        "openssf-scorecard",
+        "spdx-3.0",
+        "cyclonedx-1.7",
+        "osv-scanner",
+        "cve",
+        "cisa-kev",
+        "gitleaks",
+        "nist-sp800-161r1",
+        "nist-sp1326"
+      ]
+    },
+    {
+      "domain": "ai-llm",
+      "frameworks": [
+        "OWASP Top 10 for LLM Applications",
+        "NIST AI RMF"
+      ],
+      "source_ids": [
+        "owasp-llm-top10",
+        "nist-ai-600-1",
+        "nist-sp800-218a"
+      ]
+    },
+    {
+      "domain": "cryptography-key-management",
+      "frameworks": [
+        "NIST FIPS 203",
+        "NIST FIPS 204",
+        "NIST FIPS 205",
+        "IETF RFCs"
+      ],
+      "source_ids": [
+        "nist-fips-203",
+        "nist-fips-204",
+        "nist-fips-205",
+        "nist-ir-8547-2026",
+        "ietf-tls-bcp"
+      ]
+    },
+    {
+      "domain": "security-operations",
+      "frameworks": [
+        "NIST CSF 2.0",
+        "MITRE ATT&CK",
+        "CISA KEV"
+      ],
+      "source_ids": [
+        "nist-csf-2",
+        "mitre-attack",
+        "cisa-kev",
+        "nist-sp800-61r3"
+      ]
+    },
+    {
+      "domain": "database-storage",
+      "frameworks": [
+        "CIS Controls",
+        "OWASP ASVS",
+        "NIST CSF 2.0"
+      ],
+      "source_ids": [
+        "cis-controls",
+        "owasp-asvs",
+        "nist-csf-2",
+        "pci-dss-4.0.1"
+      ]
+    },
+    {
+      "domain": "governance-risk-compliance",
+      "frameworks": [
+        "NIST CSF 2.0",
+        "ISO/IEC 27001",
+        "SOC 2",
+        "PCI DSS"
+      ],
+      "source_ids": [
+        "nist-csf-2",
+        "iso-27001-2022",
+        "aicpa-tsc-2017-2022",
+        "pci-dss-4.0.1",
+        "gdpr-eu-2016-679",
+        "nist-sp800-30r1",
+        "nist-sp800-161r1",
+        "nist-sp1326"
+      ]
+    }
+  ],
+  "last_reviewed": "2026-12-04",
+  "mappings": [
+    {
+      "source": "owasp-top10-2025",
+      "domains": [
+        "web-application",
+        "api"
+      ],
+      "use": "awareness taxonomy and risk communication",
+      "assurance": "informative-not-complete-verification"
+    },
+    {
+      "source": "owasp-maswe-1",
+      "domains": [
+        "mobile"
+      ],
+      "use": "weakness taxonomy linked to MASVS and MASTG",
+      "assurance": "supporting-taxonomy"
+    },
+    {
+      "source": "nist-ssdf-rev1-12",
+      "domains": [
+        "software-supply-chain"
+      ],
+      "use": "monitor draft evolution only",
+      "assurance": "draft-not-normative-final"
+    },
+    {
+      "source": "nist-ir-8547-2026",
+      "domains": [
+        "cryptography-key-management"
+      ],
+      "use": "PQC transition planning",
+      "assurance": "official-guidance-not-automatic-migration"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentinel.invalid/schemas/knowledge-source-registry.schema.json",
+  "title": "Sentinel Knowledge Source Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "principle",
+    "maps",
+    "last_reviewed",
+    "mappings",
+    "sources"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "principle": {
+      "type": "string"
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "https://sentinel.invalid/schemas/knowledge-source.schema.json"
+      }
+    },
+    "maps": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "domain",
+          "frameworks",
+          "source_ids",
+          "mapping_confidence",
+          "note"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "frameworks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mapping_confidence": {
+            "enum": [
+              "low",
+              "reference",
+              "moderate",
+              "high"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "domains",
+          "use",
+          "assurance"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "use": {
+            "type": "string"
+          },
+          "assurance": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

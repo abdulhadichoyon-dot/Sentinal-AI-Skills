@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentinel.invalid/schemas/authorization-scope.schema.json",
+  "title": "Authorization Scope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scope_id",
+    "asset_id",
+    "owner",
+    "authorizer",
+    "methods",
+    "valid_from",
+    "valid_until",
+    "evidence_ref",
+    "asset_root",
+    "in_scope_paths"
+  ],
+  "properties": {
+    "scope_id": {
+      "type": "string"
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorizer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "methods": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "source_review",
+          "static_analysis",
+          "local_fixture_tests",
+          "owner_report_import",
+          "passive_telemetry_review"
+        ]
+      }
+    },
+    "in_scope_paths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Relative path prefixes under asset_root. Use [\".\"] only when the full tree is approved."
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Relative path prefixes always excluded from scope."
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "emergency_stop_contact": {
+      "type": "string"
+    },
+    "data_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "asset_root": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Exact local directory authorized for offline source review."
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentinel.invalid/schemas/knowledge-source.schema.json",
+  "title": "Knowledge Source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "publisher",
+    "title",
+    "canonical_url",
+    "source_class",
+    "version",
+    "license",
+    "retrieved_at",
+    "review_state"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "canonical_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "source_class": {
+      "enum": [
+        "official-framework",
+        "official-guidance",
+        "official-regulation",
+        "official-standard",
+        "official-vulnerability-catalog",
+        "open-source-project",
+        "open-source-specification",
+        "open-source-tool",
+        "other-approved"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "published_or_updated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "digest": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "review_state": {
+      "enum": [
+        "proposed",
+        "reviewed",
+        "approved",
+        "stale",
+        "superseded",
+        "rejected"
+      ]
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "version_state": {
+      "enum": [
+        "final",
+        "draft",
+        "preview",
+        "bleeding-edge",
+        "deprecated",
+        "superseded",
+        "withdrawn",
+        "rolling",
+        "unknown"
+      ]
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "next_review_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "license_evidence_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "supersedes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "superseded_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

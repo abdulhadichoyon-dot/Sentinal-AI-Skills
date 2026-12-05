@@ -1,0 +1,15 @@
+{
+  "scope_id": "replace-with-unique-scope-id",
+  "asset_id": "replace-with-owned-project-id",
+  "owner": "asset-owner-name-or-team",
+  "authorizer": "person-who-granted-permission",
+  "methods": ["source_review", "static_analysis"],
+  "asset_root": "/absolute/path/to/your/authorized/project",
+  "in_scope_paths": ["src", "config"],
+  "exclusions": ["src/generated", "config/local-secrets"],
+  "valid_from": "2026-01-01T00:00:00Z",
+  "valid_until": "2027-01-01T00:00:00Z",
+  "evidence_ref": "REPLACE_WITH_REAL_OWNER_APPROVAL_REFERENCE",
+  "emergency_stop_contact": "owner-defined-contact",
+  "data_constraints": ["Do not open secret files", "Do not retain personal data"]
+}

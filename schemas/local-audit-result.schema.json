@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentinel.invalid/schemas/local-audit-result.schema.json",
+  "title": "Sentinel Local Audit Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_metadata", "summary", "findings", "coverage_ledger"],
+  "properties": {
+    "run_metadata": {
+      "$ref": "run-metadata.schema.json"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files_reviewed", "sensitive_files_not_opened", "files_skipped", "candidate_count", "warnings"],
+      "properties": {
+        "files_reviewed": {"type": "integer", "minimum": 0},
+        "sensitive_files_not_opened": {"type": "integer", "minimum": 0},
+        "files_skipped": {"type": "integer", "minimum": 0},
+        "candidate_count": {"type": "integer", "minimum": 0},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {"$ref": "finding.schema.json"}
+    },
+    "coverage_ledger": {
+      "$ref": "coverage-ledger.schema.json"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Knowledge governance
+
+Allowed sources: official standards/specifications and open-source projects with identifiable licensing and maintainers. Excluded: unlicensed copied content, private material, vendor marketing claims as normative rules, scraped social content and model-generated citations. Record canonical URL, publisher, exact version, license, retrieval date, publication/update date, applicable domains, digest, reviewer, status and supersession. A human review gate is required for new normative guidance. Keep license notice with redistributed source text. See `knowledge/SOURCE-GOVERNANCE.md`.

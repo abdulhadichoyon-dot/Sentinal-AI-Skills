@@ -1,0 +1,21 @@
+{
+  "run_id": "run-example-001",
+  "asset_id": "owner-repository:example/project",
+  "scope_id": "example-scope-001",
+  "source_ref": "commit:0123456789abcdef",
+  "profile": "standard",
+  "domains": [
+    "web-application",
+    "api",
+    "software-supply-chain"
+  ],
+  "execution_policy": "sandboxed-source-and-local-only",
+  "tool_versions": {},
+  "policy_version": "1.0.1",
+  "run_status": "in_progress",
+  "started_at": "2026-01-01T10:00:00Z",
+  "completed_at": null,
+  "limitations": [
+    "example template; replace all values"
+  ]
+}

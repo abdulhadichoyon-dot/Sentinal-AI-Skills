@@ -1,0 +1,35 @@
+[
+  {
+    "id": "candidate-example-001",
+    "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "title": "Example candidate, not a real finding",
+    "summary": "Replace this illustrative record with evidence from an authorized source.",
+    "status": "candidate",
+    "confidence": "low",
+    "asset_id": "owner-repository:example/project",
+    "source_ref": "commit:0123456789abcdef",
+    "domain": "web-application",
+    "cwe": [],
+    "cve": [],
+    "cvss": null,
+    "conditions": [
+      "Example precondition"
+    ],
+    "impact": "Not assessed",
+    "evidence": [
+      {
+        "kind": "source_location",
+        "description": "Illustrative redacted evidence only.",
+        "source_ref": "commit:0123456789abcdef",
+        "path": "src/example.py",
+        "start_line": 1,
+        "end_line": 1,
+        "artifact_digest": null,
+        "redacted": true
+      }
+    ],
+    "validator": null,
+    "remediation_ref": null,
+    "created_at": "2026-01-01T10:05:00Z"
+  }
+]

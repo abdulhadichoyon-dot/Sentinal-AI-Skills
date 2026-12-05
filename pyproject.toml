@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-ai-universal"
+version = "1.0.1"
+description = "Defensive security skill package validation and report normalization utilities"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+readme = "README.md"
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "fastapi>=0.115,<1", "pydantic>=2.8,<3", "httpx>=0.27,<1", "jsonschema>=4.21,<5", "PyYAML>=6,<7"]
+
+[project.scripts]
+sentinel-ai = "sentinel_core.cli:main"
+
+[tool.setuptools]
+packages = ["sentinel_core"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests", "platform/backend"]

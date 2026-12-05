@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentinel.invalid/schemas/remediation-plan.schema.json",
+  "title": "Remediation Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "plan_id",
+    "finding_id",
+    "diff_sha256",
+    "target_ref",
+    "branch",
+    "approval_required",
+    "rollback_plan",
+    "test_plan",
+    "status"
+  ],
+  "properties": {
+    "plan_id": {
+      "type": "string"
+    },
+    "finding_id": {
+      "type": "string"
+    },
+    "diff_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "target_ref": {
+      "type": "string"
+    },
+    "branch": {
+      "type": "string"
+    },
+    "approval_required": {
+      "type": "boolean"
+    },
+    "rollback_plan": {
+      "type": "string"
+    },
+    "test_plan": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "pending_approval",
+        "approved",
+        "applied_to_branch",
+        "verified",
+        "rejected",
+        "rolled_back"
+      ]
+    },
+    "residual_risk": {
+      "type": "string"
+    }
+  }
+}

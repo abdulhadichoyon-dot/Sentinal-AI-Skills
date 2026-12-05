@@ -1,0 +1,65 @@
+version: "1.0.1"
+policy: "Official + open-source tools only; pin version and verify license before use."
+default_execution: "disabled"
+network_policy: "deny-egress"
+items:
+  - id: semgrep
+    purpose: static-analysis
+    input: local-authorized-source
+    output: semgrep-json
+    adapter: integrations/tool-adapters/semgrep.md
+    execution: sandbox-only
+  - id: gitleaks
+    purpose: secret-pattern-detection
+    input: local-authorized-source
+    output: gitleaks-json
+    adapter: integrations/tool-adapters/gitleaks.md
+    execution: sandbox-only
+  - id: osv-scanner
+    purpose: dependency-vulnerability-matching
+    input: lockfiles-or-sbom
+    output: osv-json
+    adapter: integrations/tool-adapters/osv-scanner.md
+    execution: sandbox-only-with-pinned-database
+  - id: trivy
+    purpose: container-filesystem-iac-and-sbom-assessment
+    input: local-image-or-filesystem-or-config
+    output: trivy-json
+    adapter: integrations/tool-adapters/trivy.md
+    execution: sandbox-only-with-pinned-database
+  - id: checkov
+    purpose: infrastructure-as-code-policy-review
+    input: authorized-iac-files
+    output: checkov-json
+    adapter: integrations/tool-adapters/checkov.md
+    execution: sandbox-only
+  - id: owasp-zap
+    purpose: passive-web-report-review
+    input: owner-provided-report-or-local-dummy-app
+    output: zap-json
+    adapter: integrations/tool-adapters/owasp-zap.md
+    execution: import-only-in-this-release
+  - id: syft
+    purpose: software-bill-of-materials
+    input: local-authorized-source-or-image
+    output: spdx-or-cyclonedx
+    adapter: integrations/tool-adapters/syft.md
+    execution: sandbox-only
+  - id: grype
+    purpose: sbom-vulnerability-matching
+    input: sbom
+    output: grype-json
+    adapter: integrations/tool-adapters/grype.md
+    execution: sandbox-only-with-pinned-database
+  - id: codeql
+    purpose: semantic-static-analysis
+    input: local-authorized-source
+    output: sarif
+    adapter: integrations/tool-adapters/codeql.md
+    execution: sandbox-only-terms-and-eligibility-check
+  - id: openssf-scorecard
+    purpose: repository-supply-chain-posture
+    input: owner-provided-or-authorized-repository-metadata
+    output: scorecard-json
+    adapter: integrations/tool-adapters/openssf-scorecard.md
+    execution: import-only-or-local-metadata

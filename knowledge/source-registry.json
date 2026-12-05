@@ -1,0 +1,1570 @@
+{
+  "version": "1.0.1",
+  "principle": "Official publisher and open-source project references only. Drafts, withdrawn publications and unpinned tools are explicitly marked and are not silently treated as normative/current.",
+  "maps": [
+    {
+      "domain": "web-application",
+      "frameworks": [
+        "owasp-asvs",
+        "owasp-wstg",
+        "owasp-top10-2025",
+        "mitre-cwe",
+        "nist-csf-2",
+        "ietf-tls-bcp",
+        "semgrep"
+      ],
+      "source_ids": [
+        "owasp-asvs",
+        "owasp-wstg",
+        "owasp-top10-2025",
+        "mitre-cwe",
+        "nist-csf-2",
+        "ietf-tls-bcp",
+        "semgrep"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "api",
+      "frameworks": [
+        "owasp-api-top10",
+        "owasp-asvs",
+        "mitre-cwe",
+        "nist-sp800-63-4",
+        "ietf-tls-bcp",
+        "semgrep"
+      ],
+      "source_ids": [
+        "owasp-api-top10",
+        "owasp-asvs",
+        "mitre-cwe",
+        "nist-sp800-63-4",
+        "ietf-tls-bcp",
+        "semgrep"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "mobile",
+      "frameworks": [
+        "owasp-masvs",
+        "owasp-maswe-1",
+        "owasp-mastg-2",
+        "mitre-cwe"
+      ],
+      "source_ids": [
+        "owasp-masvs",
+        "owasp-maswe-1",
+        "owasp-mastg-2",
+        "mitre-cwe"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "desktop-software",
+      "frameworks": [
+        "nist-ssdf",
+        "mitre-cwe",
+        "cis-controls",
+        "openssf-scorecard",
+        "semgrep"
+      ],
+      "source_ids": [
+        "nist-ssdf",
+        "mitre-cwe",
+        "cis-controls",
+        "openssf-scorecard",
+        "semgrep"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "database-storage",
+      "frameworks": [
+        "nist-csf-2",
+        "cis-controls",
+        "nist-sp800-63-4",
+        "cisa-kev"
+      ],
+      "source_ids": [
+        "nist-csf-2",
+        "cis-controls",
+        "nist-sp800-63-4",
+        "cisa-kev"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "cloud",
+      "frameworks": [
+        "nist-csf-2",
+        "cis-controls",
+        "nist-sp800-190",
+        "trivy",
+        "checkov",
+        "csa-ccm-4.1",
+        "nist-sp800-207"
+      ],
+      "source_ids": [
+        "nist-csf-2",
+        "cis-controls",
+        "nist-sp800-190",
+        "trivy",
+        "checkov",
+        "csa-ccm-4.1",
+        "nist-sp800-207"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "network",
+      "frameworks": [
+        "nist-csf-2",
+        "cis-controls",
+        "mitre-attack",
+        "nist-sp800-82r3",
+        "nist-sp800-207",
+        "ietf-tls-bcp"
+      ],
+      "source_ids": [
+        "nist-csf-2",
+        "cis-controls",
+        "mitre-attack",
+        "nist-sp800-82r3",
+        "nist-sp800-207",
+        "ietf-tls-bcp"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "containers-orchestration",
+      "frameworks": [
+        "nist-sp800-190",
+        "cis-controls",
+        "trivy",
+        "checkov",
+        "slsa"
+      ],
+      "source_ids": [
+        "nist-sp800-190",
+        "cis-controls",
+        "trivy",
+        "checkov",
+        "slsa"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "os-server",
+      "frameworks": [
+        "nist-csf-2",
+        "cis-controls",
+        "nist-sp800-190",
+        "mitre-cwe"
+      ],
+      "source_ids": [
+        "nist-csf-2",
+        "cis-controls",
+        "nist-sp800-190",
+        "mitre-cwe"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "ai-llm",
+      "frameworks": [
+        "owasp-llm-top10",
+        "nist-ai-600-1",
+        "nist-ssdf",
+        "mitre-attack",
+        "nist-sp800-218a"
+      ],
+      "source_ids": [
+        "owasp-llm-top10",
+        "nist-ai-600-1",
+        "nist-ssdf",
+        "mitre-attack",
+        "nist-sp800-218a"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "iot",
+      "frameworks": [
+        "nist-sp800-82r3",
+        "nist-csf-2",
+        "mitre-cwe",
+        "owasp-masvs"
+      ],
+      "source_ids": [
+        "nist-sp800-82r3",
+        "nist-csf-2",
+        "mitre-cwe",
+        "owasp-masvs"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "ot-industrial",
+      "frameworks": [
+        "nist-sp800-82r3",
+        "nist-sp800-82r4-ipd",
+        "nist-csf-2"
+      ],
+      "source_ids": [
+        "nist-sp800-82r3",
+        "nist-sp800-82r4-ipd",
+        "nist-csf-2"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "cryptography-key-management",
+      "frameworks": [
+        "nist-pqc",
+        "nist-ir-8547-2026",
+        "nist-csf-2",
+        "mitre-cwe",
+        "nist-fips-203",
+        "nist-fips-204",
+        "nist-fips-205",
+        "ietf-tls-bcp"
+      ],
+      "source_ids": [
+        "nist-pqc",
+        "nist-ir-8547-2026",
+        "nist-csf-2",
+        "mitre-cwe",
+        "nist-fips-203",
+        "nist-fips-204",
+        "nist-fips-205",
+        "ietf-tls-bcp"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "identity-access-management",
+      "frameworks": [
+        "nist-sp800-63-4",
+        "nist-csf-2",
+        "cis-controls",
+        "owasp-asvs",
+        "nist-sp800-207"
+      ],
+      "source_ids": [
+        "nist-sp800-63-4",
+        "nist-csf-2",
+        "cis-controls",
+        "owasp-asvs",
+        "nist-sp800-207"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "software-supply-chain",
+      "frameworks": [
+        "nist-ssdf",
+        "nist-ssdf-rev1-12",
+        "slsa",
+        "openssf-scorecard",
+        "osv-scanner",
+        "cve",
+        "cisa-kev",
+        "spdx-3.0",
+        "cyclonedx-1.7",
+        "gitleaks",
+        "nist-sp800-161r1",
+        "nist-sp1326"
+      ],
+      "source_ids": [
+        "nist-ssdf",
+        "nist-ssdf-rev1-12",
+        "slsa",
+        "openssf-scorecard",
+        "osv-scanner",
+        "cve",
+        "cisa-kev",
+        "spdx-3.0",
+        "cyclonedx-1.7",
+        "gitleaks",
+        "nist-sp800-161r1",
+        "nist-sp1326"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "security-operations",
+      "frameworks": [
+        "nist-csf-2",
+        "mitre-attack",
+        "cisa-kev",
+        "nist-sp800-61r3"
+      ],
+      "source_ids": [
+        "nist-csf-2",
+        "mitre-attack",
+        "cisa-kev",
+        "nist-sp800-61r3"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "data-privacy",
+      "frameworks": [
+        "nist-csf-2",
+        "nist-ai-600-1",
+        "owasp-masvs",
+        "owasp-llm-top10",
+        "gdpr-eu-2016-679"
+      ],
+      "source_ids": [
+        "nist-csf-2",
+        "nist-ai-600-1",
+        "owasp-masvs",
+        "owasp-llm-top10",
+        "gdpr-eu-2016-679"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "governance-risk-compliance",
+      "frameworks": [
+        "nist-csf-2",
+        "nist-ai-600-1",
+        "cis-controls",
+        "iso-27001-2022",
+        "aicpa-tsc-2017-2022",
+        "pci-dss-4.0.1",
+        "gdpr-eu-2016-679",
+        "nist-sp800-30r1",
+        "nist-sp800-161r1",
+        "nist-sp1326"
+      ],
+      "source_ids": [
+        "nist-csf-2",
+        "nist-ai-600-1",
+        "cis-controls",
+        "iso-27001-2022",
+        "aicpa-tsc-2017-2022",
+        "pci-dss-4.0.1",
+        "gdpr-eu-2016-679",
+        "nist-sp800-30r1",
+        "nist-sp800-161r1",
+        "nist-sp1326"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "business-continuity-resilience",
+      "frameworks": [
+        "nist-sp800-82r3",
+        "nist-csf-2",
+        "nist-sp800-53-r5-2",
+        "nist-sp800-61r3",
+        "nist-sp800-30r1"
+      ],
+      "source_ids": [
+        "nist-sp800-82r3",
+        "nist-csf-2",
+        "nist-sp800-53-r5-2",
+        "nist-sp800-61r3",
+        "nist-sp800-30r1"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    },
+    {
+      "domain": "physical-environmental",
+      "frameworks": [
+        "nist-csf-2",
+        "nist-sp800-82r3",
+        "cis-controls",
+        "nist-sp800-53-r5-2"
+      ],
+      "source_ids": [
+        "nist-csf-2",
+        "nist-sp800-82r3",
+        "cis-controls",
+        "nist-sp800-53-r5-2"
+      ],
+      "mapping_confidence": "reference",
+      "note": "Mapping is a starting point. Select controls from the applicable source release and validate them against the actual asset and operating context."
+    }
+  ],
+  "last_reviewed": "2026-12-04",
+  "mappings": [
+    {
+      "source": "owasp-top10-2025",
+      "domains": [
+        "web-application",
+        "api"
+      ],
+      "use": "awareness taxonomy and risk communication",
+      "assurance": "informative-not-complete-verification"
+    },
+    {
+      "source": "owasp-maswe-1",
+      "domains": [
+        "mobile"
+      ],
+      "use": "weakness taxonomy linked to MASVS and MASTG",
+      "assurance": "supporting-taxonomy"
+    },
+    {
+      "source": "nist-ssdf-rev1-12",
+      "domains": [
+        "software-supply-chain"
+      ],
+      "use": "monitor draft evolution only",
+      "assurance": "draft-monitoring-only-not-normative"
+    },
+    {
+      "source": "nist-ir-8547-2026",
+      "domains": [
+        "cryptography-key-management"
+      ],
+      "use": "PQC transition planning",
+      "assurance": "official-guidance-not-automatic-migration"
+    },
+    {
+      "source": "nist-sp800-82r4-ipd",
+      "domains": [
+        "ot-industrial"
+      ],
+      "use": "monitor revision-4 draft evolution",
+      "assurance": "draft-not-final; Rev.3 remains final reference as checked 2026-12-04"
+    },
+    {
+      "source": "nist-sp800-34r1",
+      "domains": [
+        "business-continuity-resilience"
+      ],
+      "use": "historical context only; withdrawn publication; do not use as a current normative baseline",
+      "assurance": "withdrawn-historical-only"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "aicpa-tsc-2017-2022",
+      "publisher": "AICPA",
+      "title": "2017 Trust Services Criteria with Revised Points of Focus – 2022",
+      "canonical_url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+      "source_class": "official-framework",
+      "version": "2017 TSC with 2022 revised points of focus",
+      "license": "AICPA copyrighted criteria; link-only, licensed access required",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2023-09-30",
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "governance-risk-compliance"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+      "notes": "Official AICPA resource page. SOC 2 is an attestation engagement; this record is not a compliance certification."
+    },
+    {
+      "source_id": "checkov",
+      "publisher": "Prisma Cloud / Bridgecrew",
+      "title": "Checkov Infrastructure-as-Code and software composition scanner",
+      "canonical_url": "https://github.com/bridgecrewio/checkov",
+      "source_class": "open-source-tool",
+      "version": "Pin an approved tagged release at execution time; repository head is not a release",
+      "license": "Apache-2.0",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "cloud",
+        "containers-orchestration",
+        "software-supply-chain"
+      ],
+      "version_state": "unknown",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://github.com/bridgecrewio/checkov/blob/main/LICENSE",
+      "notes": "Official repository and Apache-2.0 license reviewed; no binary is bundled or executed by Sentinel v1.0.1."
+    },
+    {
+      "source_id": "cis-controls",
+      "publisher": "Center for Internet Security",
+      "title": "CIS Critical Security Controls",
+      "canonical_url": "https://www.cisecurity.org/controls/v8-1",
+      "source_class": "official-framework",
+      "version": "8.1",
+      "license": "CIS license/terms apply; link to official source, no content redistributed",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2024-06-24",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "cloud",
+        "network",
+        "os-server",
+        "identity-access-management",
+        "software-supply-chain",
+        "governance-risk-compliance",
+        "physical-environmental"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://www.cisecurity.org/controls/v8-1",
+      "notes": "Official CIS page identifies v8.1 as the current release at retrieval. Review CIS terms before reproducing any safeguard text."
+    },
+    {
+      "source_id": "cisa-kev",
+      "publisher": "CISA",
+      "title": "Known Exploited Vulnerabilities Catalog",
+      "canonical_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "source_class": "official-vulnerability-catalog",
+      "version": "Continuously updated catalog; no fixed semantic version",
+      "license": "U.S. Government work; check CISA notices",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "software-supply-chain",
+        "security-operations"
+      ],
+      "version_state": "rolling",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "notes": "Prioritization input for known exploitation; absence from KEV is not evidence of safety."
+    },
+    {
+      "source_id": "csa-ccm-4.1",
+      "publisher": "Cloud Security Alliance",
+      "title": "Cloud Controls Matrix and CAIQ",
+      "canonical_url": "https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1",
+      "source_class": "official-framework",
+      "version": "CCM v4.1",
+      "license": "CSA publication terms; link-only, do not redistribute source files",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2026-01-27",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "cloud"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1",
+      "notes": "Official CSA artifact page states v4.1 release date and control count. Use the downloaded edition appropriate to the assessment."
+    },
+    {
+      "source_id": "cve",
+      "publisher": "CVE Program",
+      "title": "Common Vulnerabilities and Exposures Program",
+      "canonical_url": "https://www.cve.org/",
+      "source_class": "official-vulnerability-catalog",
+      "version": "Continuously updated catalog; no fixed semantic version",
+      "license": "CVE Program terms; consult official site",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "software-supply-chain",
+        "security-operations"
+      ],
+      "version_state": "rolling",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://www.cve.org/",
+      "notes": "Canonical vulnerability identifiers and records; a CVE record alone does not establish exploitability in a given asset."
+    },
+    {
+      "source_id": "cyclonedx-1.7",
+      "publisher": "OWASP / Ecma International",
+      "title": "CycloneDX Specification",
+      "canonical_url": "https://cyclonedx.org/specification/overview/",
+      "source_class": "open-source-specification",
+      "version": "1.7",
+      "license": "CycloneDX project licensing; verify exact artifact license before reproduction",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2025-10-21",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "software-supply-chain",
+        "cryptography-key-management"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://cyclonedx.org/specification/overview/",
+      "notes": "Official specification page identifies version 1.7 and release date 2025-10-21; standard is ECMA-424."
+    },
+    {
+      "source_id": "gdpr-eu-2016-679",
+      "publisher": "European Union / EUR-Lex",
+      "title": "Regulation (EU) 2016/679 (General Data Protection Regulation)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+      "source_class": "official-regulation",
+      "version": "Regulation (EU) 2016/679; use current consolidated text",
+      "license": "Official Journal legal text; check EUR-Lex notices and consolidated version",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2016-05-04",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "data-privacy",
+        "governance-risk-compliance"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+      "notes": "Official EUR-Lex legal act. Applicability depends on territorial and material scope; this is not legal advice."
+    },
+    {
+      "source_id": "gitleaks",
+      "publisher": "Gitleaks",
+      "title": "Gitleaks secret scanner",
+      "canonical_url": "https://github.com/gitleaks/gitleaks",
+      "source_class": "open-source-tool",
+      "version": "Pin an approved tagged release at execution time; repository head is not a release",
+      "license": "MIT",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "software-supply-chain",
+        "identity-access-management"
+      ],
+      "version_state": "unknown",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://github.com/gitleaks/gitleaks/blob/master/LICENSE",
+      "notes": "Official repository lists MIT; no binary bundled or executed by Sentinel v1.0.1."
+    },
+    {
+      "source_id": "ietf-tls-bcp",
+      "publisher": "Internet Engineering Task Force / RFC Editor",
+      "title": "Recommendations for Secure Use of TLS and DTLS",
+      "canonical_url": "https://www.rfc-editor.org/info/rfc9325/",
+      "source_class": "official-standard",
+      "version": "RFC 9325 BCP 195, updated by RFC 9852 and RFC 10015",
+      "license": "IETF Trust Legal Provisions; consult RFC Editor",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "network",
+        "cryptography-key-management",
+        "web-application",
+        "api"
+      ],
+      "version_state": "unknown",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://www.rfc-editor.org/info/rfc9325/",
+      "notes": "RFC 9325 page lists subsequent updates RFC 9852 and RFC 10015; review the full update chain before treating as current deployment policy."
+    },
+    {
+      "source_id": "iso-27001-2022",
+      "publisher": "International Organization for Standardization",
+      "title": "ISO/IEC 27001:2022 Information security management systems",
+      "canonical_url": "https://www.iso.org/standard/27001",
+      "source_class": "official-standard",
+      "version": "ISO/IEC 27001:2022, Edition 3",
+      "license": "ISO copyrighted standard; link-only, licensed access required",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2022-10",
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "governance-risk-compliance"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://www.iso.org/standard/27001",
+      "notes": "Publisher metadata confirms Edition 3, 2022-10, with one amendment; obtain the official licensed edition for audits."
+    },
+    {
+      "source_id": "mitre-attack",
+      "publisher": "MITRE",
+      "title": "ATT&CK Knowledge Base",
+      "canonical_url": "https://attack.mitre.org/resources/versions/",
+      "source_class": "official-framework",
+      "version": "20.1",
+      "license": "CC BY 4.0",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2026-10-13",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "security-operations",
+        "network",
+        "os-server",
+        "cloud",
+        "iot",
+        "ot-industrial"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://attack.mitre.org/resources/versions/",
+      "notes": "Version history lists v20.1 as current from 2026-10-13. ATT&CK is threat knowledge, not proof that an attack occurred."
+    },
+    {
+      "source_id": "mitre-cwe",
+      "publisher": "MITRE",
+      "title": "Common Weakness Enumeration",
+      "canonical_url": "https://cwe.mitre.org/data/index.html",
+      "source_class": "official-vulnerability-catalog",
+      "version": "4.20",
+      "license": "CWE Terms of Use; see MITRE site",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "web-application",
+        "api",
+        "mobile",
+        "desktop-software",
+        "database-storage",
+        "ai-llm"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://cwe.mitre.org/data/index.html",
+      "notes": "Version 4.20 shown by the official list at review time; recheck before each release."
+    },
+    {
+      "source_id": "nist-ai-600-1",
+      "publisher": "NIST",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "canonical_url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "source_class": "official-guidance",
+      "version": "NIST AI 600-1",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2024-07-26",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "ai-llm",
+        "data-privacy",
+        "governance-risk-compliance"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "notes": "AI RMF GenAI profile; NIST AI RMF 1.0 is undergoing revision, so check NIST updates."
+    },
+    {
+      "source_id": "nist-csf-2",
+      "publisher": "NIST",
+      "title": "The NIST Cybersecurity Framework (CSF) 2.0",
+      "canonical_url": "https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20",
+      "source_class": "official-framework",
+      "version": "2.0",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2024-02-26",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "web-application",
+        "api",
+        "cloud",
+        "network",
+        "containers-orchestration",
+        "os-server",
+        "ai-llm",
+        "iot",
+        "ot-industrial",
+        "cryptography-key-management",
+        "identity-access-management",
+        "security-operations",
+        "data-privacy",
+        "governance-risk-compliance",
+        "business-continuity-resilience",
+        "physical-environmental"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20",
+      "notes": "Outcome taxonomy; it does not prescribe a complete test procedure."
+    },
+    {
+      "source_id": "nist-fips-203",
+      "publisher": "NIST",
+      "title": "Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "canonical_url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "source_class": "official-standard",
+      "version": "FIPS 203 ML-KEM",
+      "license": "U.S. Government work; check NIST notices and errata",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2024-08-13",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "cryptography-key-management"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "notes": "Final PQC key-establishment standard; review published errata before implementation."
+    },
+    {
+      "source_id": "nist-fips-204",
+      "publisher": "NIST",
+      "title": "Module-Lattice-Based Digital Signature Standard",
+      "canonical_url": "https://csrc.nist.gov/pubs/fips/204/final",
+      "source_class": "official-standard",
+      "version": "FIPS 204 ML-DSA",
+      "license": "U.S. Government work; check NIST notices and errata",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2024-08-13",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "cryptography-key-management"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/fips/204/final",
+      "notes": "Final PQC digital-signature standard; review published errata before implementation."
+    },
+    {
+      "source_id": "nist-fips-205",
+      "publisher": "NIST",
+      "title": "Stateless Hash-Based Digital Signature Standard",
+      "canonical_url": "https://csrc.nist.gov/pubs/fips/205/final",
+      "source_class": "official-standard",
+      "version": "FIPS 205 SLH-DSA",
+      "license": "U.S. Government work; check NIST notices and errata",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2024-08-13",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "cryptography-key-management"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/fips/205/final",
+      "notes": "Final PQC digital-signature standard; review published errata before implementation."
+    },
+    {
+      "source_id": "nist-ir-8547-2026",
+      "publisher": "NIST",
+      "title": "Transition to Post-Quantum Cryptography Standards",
+      "canonical_url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "source_class": "official-guidance",
+      "version": "NIST IR 8547",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2026-10-27",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "cryptography-key-management"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "notes": "Official PQC transition roadmap; migration requires asset-specific risk and interoperability planning."
+    },
+    {
+      "source_id": "nist-pqc",
+      "publisher": "NIST",
+      "title": "Post-Quantum Cryptography project and standards",
+      "canonical_url": "https://csrc.nist.gov/Projects/Post-Quantum-Cryptography",
+      "source_class": "official-framework",
+      "version": "FIPS 203, FIPS 204, FIPS 205",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2024-08-13",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "cryptography-key-management"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/Projects/Post-Quantum-Cryptography",
+      "notes": "Project page links the three principal final PQC standards; check errata before implementation."
+    },
+    {
+      "source_id": "nist-sp1326",
+      "publisher": "NIST",
+      "title": "Cybersecurity Supply Chain Risk Management: Due Diligence Assessment Quick-Start Guide",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/1326/final",
+      "source_class": "official-guidance",
+      "version": "SP 1326",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2026-07-08",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "software-supply-chain",
+        "governance-risk-compliance"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/1326/final",
+      "notes": "Official quick-start guidance for supplier due diligence; tailor to contractual and sector context."
+    },
+    {
+      "source_id": "nist-sp800-161r1",
+      "publisher": "NIST",
+      "title": "Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/800/161/r1/final",
+      "source_class": "official-guidance",
+      "version": "SP 800-161 Rev. 1",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2024-11-01",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "software-supply-chain",
+        "governance-risk-compliance"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/800/161/r1/final",
+      "notes": "Supply-chain risk-management guidance; select applicable organization and system practices."
+    },
+    {
+      "source_id": "nist-sp800-190",
+      "publisher": "NIST",
+      "title": "Application Container Security Guide",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/800/190/final",
+      "source_class": "official-guidance",
+      "version": "SP 800-190",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "containers-orchestration",
+        "cloud"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/800/190/final",
+      "notes": "Foundational guidance; review newer platform-specific guidance as applicable."
+    },
+    {
+      "source_id": "nist-sp800-207",
+      "publisher": "NIST",
+      "title": "Zero Trust Architecture",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "source_class": "official-guidance",
+      "version": "SP 800-207",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2020-08-11",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "identity-access-management",
+        "network",
+        "cloud"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "notes": "Architecture guidance; apply to resources and identities, not as a standalone product certification."
+    },
+    {
+      "source_id": "nist-sp800-218a",
+      "publisher": "NIST",
+      "title": "Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/800/218/a/final",
+      "source_class": "official-guidance",
+      "version": "SP 800-218A",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2024-07-26",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "ai-llm",
+        "software-supply-chain"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/800/218/a/final",
+      "notes": "Community profile extending SSDF practices to generative AI and dual-use foundation models."
+    },
+    {
+      "source_id": "nist-sp800-30r1",
+      "publisher": "NIST",
+      "title": "Guide for Conducting Risk Assessments",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+      "source_class": "official-guidance",
+      "version": "SP 800-30 Rev. 1",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2012-09-17",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "governance-risk-compliance",
+        "business-continuity-resilience"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+      "notes": "Risk assessment methodology; tailor to current organization and threat context."
+    },
+    {
+      "source_id": "nist-sp800-34r1",
+      "publisher": "NIST",
+      "title": "Contingency Planning Guide for Federal Information Systems",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/800/34/r1/final",
+      "source_class": "official-guidance",
+      "version": "SP 800-34 Rev. 1 (withdrawn)",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "superseded",
+      "domains": [
+        "business-continuity-resilience"
+      ],
+      "version_state": "withdrawn",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/800/34/r1/final",
+      "notes": "Historical context only. This publication is withdrawn and must not be used as the current normative baseline."
+    },
+    {
+      "source_id": "nist-sp800-53-r5-2",
+      "publisher": "NIST",
+      "title": "Security and Privacy Controls for Information Systems and Organizations",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "source_class": "official-guidance",
+      "version": "SP 800-53 Rev. 5 Release 5.2.0",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2025-08-27",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "identity-access-management",
+        "cloud",
+        "network",
+        "database-storage",
+        "physical-environmental",
+        "business-continuity-resilience",
+        "governance-risk-compliance"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "notes": "NIST planning note identifies Release 5.2.0 on 2025-08-27; use the publisher supplemental materials for the update set."
+    },
+    {
+      "source_id": "nist-sp800-61r3",
+      "publisher": "NIST",
+      "title": "Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "source_class": "official-guidance",
+      "version": "SP 800-61 Rev. 3",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2025-04-03",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "security-operations",
+        "business-continuity-resilience"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "notes": "Rev. 3 supersedes Rev. 2 and aligns incident response with CSF 2.0."
+    },
+    {
+      "source_id": "nist-sp800-63-4",
+      "publisher": "NIST",
+      "title": "Digital Identity Guidelines",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/800/63/4/final",
+      "source_class": "official-guidance",
+      "version": "SP 800-63-4",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2025-07-31",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "identity-access-management"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/800/63/4/final",
+      "notes": "Covers identity proofing, authentication and federation; select the applicable 63A/B/C volume."
+    },
+    {
+      "source_id": "nist-sp800-82r3",
+      "publisher": "NIST",
+      "title": "Guide to Operational Technology (OT) Security",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "source_class": "official-guidance",
+      "version": "SP 800-82 Rev. 3",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "ot-industrial",
+        "iot",
+        "physical-environmental",
+        "business-continuity-resilience"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "notes": "Rev. 4 initial public draft was available at retrieval; Rev. 3 remains the final versioned publication."
+    },
+    {
+      "source_id": "nist-sp800-82r4-ipd",
+      "publisher": "NIST",
+      "title": "Guide to Operational Technology (OT) Security, Revision 4 Initial Public Draft",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/800/82/r4/ipd",
+      "source_class": "official-guidance",
+      "version": "SP 800-82 Rev. 4 IPD",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2026-09-21",
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "ot-industrial"
+      ],
+      "version_state": "draft",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/800/82/r4/ipd",
+      "notes": "Public comment period closed 2026-11-30; still a draft, not normative final."
+    },
+    {
+      "source_id": "nist-ssdf",
+      "publisher": "NIST",
+      "title": "Secure Software Development Framework",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "source_class": "official-guidance",
+      "version": "SP 800-218 v1.1",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2022-02-03",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "software-supply-chain",
+        "desktop-software",
+        "web-application"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "notes": "Final v1.1 baseline. Do not treat subsequent draft revision text as final."
+    },
+    {
+      "source_id": "nist-ssdf-rev1-12",
+      "publisher": "NIST",
+      "title": "Secure Software Development Framework revision project",
+      "canonical_url": "https://csrc.nist.gov/pubs/sp/800/218/r1/ipd",
+      "source_class": "official-guidance",
+      "version": "SP 800-218 Rev. 1 / SSDF 1.2 Initial Public Draft",
+      "license": "U.S. Government work; check NIST notices for third-party material",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2025-12-17",
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "software-supply-chain"
+      ],
+      "version_state": "draft",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://csrc.nist.gov/pubs/sp/800/218/r1/ipd",
+      "notes": "NIST publications page still lists Rev. 1 / SSDF 1.2 as Draft at retrieval. Public comment period closed 2026-01-30. Monitoring only; final SP 800-218 v1.1 remains the final baseline."
+    },
+    {
+      "source_id": "openssf-scorecard",
+      "publisher": "OpenSSF",
+      "title": "OpenSSF Scorecard",
+      "canonical_url": "https://github.com/ossf/scorecard",
+      "source_class": "open-source-tool",
+      "version": "Pin an approved tagged release at execution time; repository head is not a release",
+      "license": "Apache-2.0",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "software-supply-chain"
+      ],
+      "version_state": "unknown",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://github.com/ossf/scorecard/blob/main/LICENSE",
+      "notes": "Official repository and license reviewed; tool version must be pinned and verified by a future worker before execution."
+    },
+    {
+      "source_id": "osv-scanner",
+      "publisher": "Google / OSV",
+      "title": "OSV-Scanner",
+      "canonical_url": "https://github.com/google/osv-scanner",
+      "source_class": "open-source-tool",
+      "version": "Pin an approved tagged release at execution time; repository head is not a release",
+      "license": "Apache-2.0",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "software-supply-chain"
+      ],
+      "version_state": "unknown",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://github.com/google/osv-scanner/blob/main/LICENSE",
+      "notes": "Official repository identifies Apache-2.0; do not use experimental remediation on untrusted repositories."
+    },
+    {
+      "source_id": "owasp-api-top10",
+      "publisher": "OWASP Foundation",
+      "title": "OWASP API Security Top 10",
+      "canonical_url": "https://owasp.org/projects/api-security-project",
+      "source_class": "official-framework",
+      "version": "2023",
+      "license": "OWASP project license; see official project repository",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "api"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://owasp.org/projects/api-security-project",
+      "notes": "Use as an awareness and risk taxonomy, not as a complete test plan."
+    },
+    {
+      "source_id": "owasp-asvs",
+      "publisher": "OWASP Foundation",
+      "title": "Application Security Verification Standard",
+      "canonical_url": "https://asvs.owasp.org/",
+      "source_class": "official-framework",
+      "version": "5.0.0",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2025-05-30",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "web-application",
+        "api",
+        "desktop-software",
+        "database-storage"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://github.com/OWASP/ASVS/blob/master/LICENSE.md",
+      "notes": "OWASP identifies v5.0 as the current major stable release. Use the versioned requirement identifiers for traceability."
+    },
+    {
+      "source_id": "owasp-llm-top10",
+      "publisher": "OWASP GenAI Security Project",
+      "title": "Top 10 for LLM Applications",
+      "canonical_url": "https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/",
+      "source_class": "official-framework",
+      "version": "2025",
+      "license": "OWASP project license; see source repository",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2024-11-17",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "ai-llm",
+        "data-privacy"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/",
+      "notes": "Risk taxonomy; combine with system-specific threat modelling and testing."
+    },
+    {
+      "source_id": "owasp-mastg-2",
+      "publisher": "OWASP Foundation",
+      "title": "Mobile Application Security Testing Guide",
+      "canonical_url": "https://github.com/OWASP/owasp-mastg/releases/tag/v2.0.0",
+      "source_class": "official-guidance",
+      "version": "2.0.0",
+      "license": "OWASP project license; see repository",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "mobile"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://github.com/OWASP/owasp-mastg/releases/tag/v2.0.0",
+      "notes": "OWASP announced the first stable v2.0.0 release in July 2026."
+    },
+    {
+      "source_id": "owasp-masvs",
+      "publisher": "OWASP Foundation",
+      "title": "Mobile Application Security Verification Standard",
+      "canonical_url": "https://mas.owasp.org/MASVS/",
+      "source_class": "official-framework",
+      "version": "2.x; verify the selected versioned release before assessment",
+      "license": "OWASP project license; see official repository",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "mobile"
+      ],
+      "version_state": "unknown",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://mas.owasp.org/MASVS/",
+      "notes": "Version is intentionally not pinned here; resolve and record the exact release used for each assessment."
+    },
+    {
+      "source_id": "owasp-maswe-1",
+      "publisher": "OWASP Foundation",
+      "title": "Mobile Application Security Weakness Enumeration",
+      "canonical_url": "https://mas.owasp.org/news/2026/08/17/maswe-v100-release/",
+      "source_class": "official-framework",
+      "version": "1.0.0",
+      "license": "OWASP project license; see official repository",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2026-08-17",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "mobile"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://mas.owasp.org/news/2026/08/17/maswe-v100-release/",
+      "notes": "Stable release announced 2026-08-17; use alongside MASVS and MASTG."
+    },
+    {
+      "source_id": "owasp-top10-2025",
+      "publisher": "OWASP Foundation",
+      "title": "OWASP Top 10:2025",
+      "canonical_url": "https://top10.owasp.org/",
+      "source_class": "official-framework",
+      "version": "2025",
+      "license": "OWASP project license; see repository terms",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "web-application",
+        "api"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://top10.owasp.org/",
+      "notes": "Awareness taxonomy only; not a complete security verification standard."
+    },
+    {
+      "source_id": "owasp-wstg",
+      "publisher": "OWASP Foundation",
+      "title": "Web Security Testing Guide",
+      "canonical_url": "https://owasp.org/projects/web-security-testing-guide?tab=release-versions",
+      "source_class": "official-guidance",
+      "version": "4.2",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "web-application"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://owasp.org/projects/web-security-testing-guide?tab=release-versions",
+      "notes": "v5.0 is in development; v4.2 is the currently versioned release at retrieval."
+    },
+    {
+      "source_id": "pci-dss-4.0.1",
+      "publisher": "PCI Security Standards Council",
+      "title": "Payment Card Industry Data Security Standard",
+      "canonical_url": "https://www.pcisecuritystandards.org/document_library/?class=pcidss&doc=pci_dss",
+      "source_class": "official-standard",
+      "version": "PCI DSS v4.0.1",
+      "license": "PCI SSC document terms; link-only, do not redistribute",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": "2024-06-11",
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "governance-risk-compliance",
+        "database-storage",
+        "web-application"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://www.pcisecuritystandards.org/document_library/?class=pcidss&doc=pci_dss",
+      "notes": "Official PCI SSC announcement identifies v4.0.1 published 2024-06-11."
+    },
+    {
+      "source_id": "semgrep",
+      "publisher": "Semgrep",
+      "title": "Semgrep static analysis engine",
+      "canonical_url": "https://github.com/semgrep/semgrep",
+      "source_class": "open-source-tool",
+      "version": "Pin an approved tagged release at execution time; repository head is not a release",
+      "license": "LGPL-2.1",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "web-application",
+        "api",
+        "desktop-software",
+        "software-supply-chain"
+      ],
+      "version_state": "unknown",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://github.com/semgrep/semgrep/blob/develop/LICENSE",
+      "notes": "Official repository lists LGPL-2.1; review edition-specific terms before use."
+    },
+    {
+      "source_id": "slsa",
+      "publisher": "OpenSSF / SLSA",
+      "title": "Supply-chain Levels for Software Artifacts specification",
+      "canonical_url": "https://slsa.dev/spec/v1.2/",
+      "source_class": "open-source-specification",
+      "version": "1.2",
+      "license": "See SLSA project license and specification notices",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "approved",
+      "domains": [
+        "software-supply-chain"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://slsa.dev/spec/v1.2/",
+      "notes": "v1.2 is the current approved specification; v1.1 is retired."
+    },
+    {
+      "source_id": "spdx-3.0",
+      "publisher": "Linux Foundation / SPDX Project",
+      "title": "SPDX Specification",
+      "canonical_url": "https://spdx.dev/use/specifications/",
+      "source_class": "open-source-specification",
+      "version": "3.0",
+      "license": "SPDX project license; verify exact artifact license before reproduction",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "software-supply-chain"
+      ],
+      "version_state": "final",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://spdx.dev/use/specifications/",
+      "notes": "Official SPDX page lists 3.0 as current; SPDX is an international open standard ISO/IEC 5962:2021."
+    },
+    {
+      "source_id": "trivy",
+      "publisher": "Aqua Security",
+      "title": "Trivy vulnerability and misconfiguration scanner",
+      "canonical_url": "https://github.com/aquasecurity/trivy",
+      "source_class": "open-source-tool",
+      "version": "Pin an approved tagged release at execution time; repository head is not a release",
+      "license": "Apache-2.0",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "published_or_updated_at": null,
+      "digest": null,
+      "review_state": "reviewed",
+      "domains": [
+        "containers-orchestration",
+        "cloud",
+        "software-supply-chain",
+        "os-server"
+      ],
+      "version_state": "unknown",
+      "reviewer": "Sentinel metadata review (not an external audit)",
+      "next_review_at": "2027-03-04T00:00:00Z",
+      "license_evidence_url": "https://github.com/aquasecurity/trivy/blob/main/LICENSE",
+      "notes": "Official repository and Apache-2.0 license reviewed; no binary is bundled or executed by Sentinel v1.0.1."
+    }
+  ]
+}
