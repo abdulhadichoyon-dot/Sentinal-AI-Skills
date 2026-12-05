@@ -14,3 +14,7 @@ Self-approval, self-merge, disabling controls to satisfy tests, suppressing scan
 
 ## Output
 Patch proposal and diff digest, tests planned/run, review record, approval status and rollback steps. If no safe minimal fix is clear, produce a design recommendation rather than an unreviewed patch.
+
+
+## Cloudflare role mapping
+Remediation is represented by `accepted_risk`, `fixed_pending_verification`, `verified_fixed`, or `regressed`; approval is bound to the exact diff hash.

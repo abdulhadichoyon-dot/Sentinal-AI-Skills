@@ -147,6 +147,13 @@
           ]
         }
       }
+    },
+    "verdict": {
+      "enum": [
+        "confirmed",
+        "needs_validation",
+        "rejected"
+      ]
     }
   }
 }

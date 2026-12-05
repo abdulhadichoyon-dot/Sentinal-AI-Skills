@@ -17,3 +17,7 @@ Run metadata, delegated task ledger, full coverage ledger, reconciled findings, 
 
 ## Stop conditions
 Invalid/expired scope, identity mismatch, missing policy, audit-log failure, agent policy breach, unbounded tool behavior, sensitive data exposure, or owner emergency stop.
+
+
+## Cloudflare role mapping
+The Coordinator dispatches the vendored engine only after `validate-scope`, reconciles the coverage ledger, and routes remediation through Guardian and the human approval gate.

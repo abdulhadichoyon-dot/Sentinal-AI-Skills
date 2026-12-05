@@ -2,7 +2,7 @@
 
 > **Defensive security engineering for authorized assets.** Scope precisely, inspect safely, validate independently, remediate with approval, and report only what the evidence supports.
 
-**Release:** 1.0.1 · **Edition:** Universal · **Knowledge policy:** Official + Open Source only · **Status:** Development / local-review release
+**Release:** 2.0.0 · **Edition:** Universal · **Knowledge policy:** Official + Open Source only · **Status:** Development / local-review release
 
 Sentinel combines an agent-neutral `SKILL.md`, twenty domain playbooks, seven agent role contracts (coordinator plus six specialists), layered security policies, JSON schemas, workflows, source governance, tool adapter contracts, a Python local review package, and a local-only platform prototype.
 
@@ -132,7 +132,7 @@ The platform backend is a local demo with in-memory state and disabled scan exec
 
 ## Third-party references
 
-The Cloudflare `security-audit-skill` is tracked as an upstream compatibility target only. Its complete source tree is not vendored in this release. See [`integrations/cloudflare-security-audit/README.md`](integrations/cloudflare-security-audit/README.md) and [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+Cloudflare `security-audit-skill` is vendored verbatim at a pinned commit and wrapped by Sentinel governance. See [`integrations/cloudflare-security-audit/README.md`](integrations/cloudflare-security-audit/README.md) and [`third_party/cloudflare-security-audit/VENDOR.md`](third_party/cloudflare-security-audit/VENDOR.md). See [`integrations/cloudflare-security-audit/README.md`](integrations/cloudflare-security-audit/README.md) and [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 
 ## License
 
@@ -171,3 +171,14 @@ The v1.0.1 package adds a deterministic policy helper and read-only tool capabil
 ## v1.0.1 release boundary
 
 This is v1.0.1 of the **Universal Agent Skill and local defensive core package**, not a claim that the hosted Sentinel platform is production-ready. The local CLI supports offline heuristic source review, owner-supplied report normalization, finding/package validation, coverage ledgers, unsigned SHA-256 integrity receipts, deny-by-default policy checks, and read-only scanner capability inventory. It does not execute third-party scanners or arbitrary code. The hosted API/dashboard, Supabase tenant controls, worker fleet, agent orchestration, automated remediation, scheduled monitoring, and production deployment remain unimplemented or unverified. Do not expose the demo API publicly.
+
+
+## Cloudflare engine (v2.0.0)
+
+The merged engine preserves Cloudflare's phase prompts and validators while Sentinel remains the only entry point and scope authority. Run it only with a current owner-approved scope:
+
+```bash
+python -c "from sentinel_core.engine import run_cloudflare_audit; print(run_cloudflare_audit('/absolute/path/to/scope.json', '/absolute/path/to/target'))"
+```
+
+The wrapper fails closed without an OS-enforced sandbox attestation. It produces no live probes, target execution, autonomous remediation, or duplicate verifier path.

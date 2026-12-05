@@ -62,3 +62,10 @@ If policy evaluation fails, identity is unavailable, tenant context is missing, 
 ## Secure deployment boundary
 
 The current v1.0.1 API and dashboard are development prototypes, not a hardened hosted architecture. Do not expose them to the public internet. Production requires independently reviewed authentication, authorization, tenant isolation, rate limits, CSRF/CORS policy, secure cookie settings, deployment secrets, backups, monitoring, incident response, recovery tests, and security assessment.
+
+
+## Cloudflare engine boundary (2.0.0)
+
+Sentinel vendors Cloudflare's `skills/security-audit/` folder verbatim at the pinned commit recorded in `third_party/cloudflare-security-audit/VENDOR.md`. Cloudflare phase prompts, attack-class playbooks, report schema and CommonJS validators are upstream material. Sentinel adapts them through `adapters/`, `sentinel_core/cloudflare_validation.py`, and the scope-gated `sentinel_core/engine.py`.
+
+Sentinel-native controls remain authoritative: scope validation precedes every phase; secret redaction and prompt-injection defenses apply before model context; target execution requires OS-enforced isolation; the fresh Cloudflare verifier is the one Independent Validator; and remediation requires human approval tied to an exact diff hash. The exact command is documented in `integrations/cloudflare-security-audit/README.md`.

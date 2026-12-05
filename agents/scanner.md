@@ -14,3 +14,7 @@ Candidate findings only: stable fingerprint, rule/tool/version, source ref, path
 
 ## Stop conditions
 Target outside scope, required sandbox missing, tool provenance unclear, network egress required, secret values encountered, or any request to execute against a public/live target without separate authorization.
+
+
+## Cloudflare role mapping
+Scanner owns Cloudflare read-only reconnaissance and coverage-led hunting. It never assigns a final verdict.
