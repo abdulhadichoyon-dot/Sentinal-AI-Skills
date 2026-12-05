@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 follow-up hardening
+
+- Require authenticated external receipt verification and a distinct independent-verifier service; runner output cannot establish either trust claim.
+- Require confirmed export conditions and caller-supplied ordered traces for multi-location findings; validate both through the Node-free contract bridge.
+- Map unresolved Cloudflare candidate units to partial coverage and propagate incomplete upstream runs instead of claiming completion.
+
 ## 2.0.0 hardening follow-up
 
 - Reject in-process and environment-only sandbox attestations; require an externally supervised isolation receipt.

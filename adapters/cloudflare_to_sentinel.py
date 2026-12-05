@@ -66,14 +66,23 @@ def cloudflare_ledger_to_sentinel(ledger: list[dict[str, Any]], *, run_id: str) 
     """Convert the upstream array ledger into Sentinel's canonical object ledger."""
     units = []
     for item in ledger:
+        unresolved = item.get("unresolved", [])
+        if item["status"] == "candidate" and unresolved:
+            state = "partial"
+        elif item["status"] == "candidate":
+            state = "partial"
+        elif item["status"] == "covered":
+            state = "covered"
+        else:
+            state = item["status"]
         units.append({
             "unit_id": item["coverage_id"],
             "domain": item["attack_class"],
             "component": item["subsystem"],
             "trust_boundary": item["boundary"],
             "control_family": item["attack_class"],
-            "state": "covered" if item["status"] in {"covered", "candidate"} else item["status"],
-            "reason": "; ".join(item.get("unresolved", [])) or "Cloudflare coverage unit imported.",
+            "state": state,
+            "reason": "; ".join(unresolved) or ("Candidate requires independent validation." if item["status"] == "candidate" else "Cloudflare coverage unit imported."),
             "owner": item.get("agent_id"),
             "evidence_refs": item.get("reviewed_paths", []),
         })

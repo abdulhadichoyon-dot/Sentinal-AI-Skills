@@ -10,12 +10,17 @@ from .cloudflare_validation import validate_cloudflare_coverage_ledger, validate
 from adapters.cloudflare_to_sentinel import cloudflare_to_sentinel, cloudflare_ledger_to_sentinel
 
 
-class ExternallySandboxedRunner(Protocol):
-    """Runner contract implemented by an external OS sandbox supervisor.
+class ReceiptVerifier(Protocol):
+    verifier_id: str
+    def verify(self, receipt: dict[str, Any]) -> bool: ...
 
-    The receipt is evidence from a supervisor outside Sentinel's Python process;
-    a plain callable is deliberately rejected because it cannot prove isolation.
-    """
+
+class IndependentVerifier(Protocol):
+    verifier_id: str
+    def verify(self, fingerprint: str, finding: dict[str, Any]) -> dict[str, Any]: ...
+
+
+class ExternallySandboxedRunner(Protocol):
     sandbox_receipt: dict[str, Any]
     def run(self, *, scope: dict[str, Any], target_root: Path) -> dict[str, Any]: ...
 
@@ -27,19 +32,26 @@ _REQUIRED_SANDBOX_CHECKS = {
 }
 
 
-def _verified_sandbox_runner(runner: Any) -> bool:
+def _verified_sandbox_runner(runner: Any, receipt_verifier: Any) -> bool:
     if callable(runner) or not callable(getattr(runner, "run", None)):
         return False
     receipt = getattr(runner, "sandbox_receipt", None)
     if not isinstance(receipt, dict):
         return False
+    if not callable(getattr(receipt_verifier, "verify", None)):
+        return False
+    if not isinstance(getattr(receipt_verifier, "verifier_id", None), str) or not receipt_verifier.verifier_id.strip():
+        return False
     if receipt.get("verification_method") != "external-supervisor":
         return False
     if not isinstance(receipt.get("supervisor_id"), str) or not receipt["supervisor_id"].strip():
         return False
-    if not isinstance(receipt.get("signature"), str) or not receipt["signature"].strip():
+    if not all(receipt.get(key) is True for key in _REQUIRED_SANDBOX_CHECKS):
         return False
-    return all(receipt.get(key) is True for key in _REQUIRED_SANDBOX_CHECKS)
+    try:
+        return receipt_verifier.verify(receipt) is True
+    except Exception:
+        return False
 
 
 def _load_scope(scope_json: str | Path | dict[str, Any]) -> dict[str, Any]:
@@ -54,13 +66,20 @@ def _load_scope(scope_json: str | Path | dict[str, Any]) -> dict[str, Any]:
         Path(scope_path).unlink(missing_ok=True)
 
 
-def run_cloudflare_audit(scope_json: str | Path | dict[str, Any], target_root: str | Path, *, runner: ExternallySandboxedRunner | None = None) -> dict[str, Any]:
-    """Validate scope, then dispatch only through an externally verified sandbox.
+def _incomplete(scope: dict[str, Any], target: Path, reason: str, **extra: Any) -> dict[str, Any]:
+    return {"status": "incomplete", "reason": reason, "scope_id": scope["scope_id"], "target_root": str(target), **extra}
 
-    In-process callables and environment-variable attestations are rejected. The
-    external supervisor must provide a signed receipt and distinct Cloudflare and
-    Sentinel ledger artifacts are emitted because the upstream ledger is an array
-    while Sentinel's canonical ledger is an object.
+
+def run_cloudflare_audit(
+    scope_json: str | Path | dict[str, Any], target_root: str | Path, *,
+    runner: ExternallySandboxedRunner | None = None,
+    receipt_verifier: ReceiptVerifier | None = None,
+    independent_verifier: IndependentVerifier | None = None,
+) -> dict[str, Any]:
+    """Validate scope, authenticate sandbox isolation, and use a separate verifier.
+
+    Runner output is never accepted as proof of its own sandbox or verification.
+    Those claims must be checked by independently configured trust services.
     """
     scope = _load_scope(scope_json)
     if not ({"source_review", "static_analysis"} & set(scope.get("methods", []))):
@@ -68,37 +87,52 @@ def run_cloudflare_audit(scope_json: str | Path | dict[str, Any], target_root: s
     target = Path(target_root).resolve(strict=True)
     if target != Path(scope["_resolved_asset_root"]):
         raise ValueError("target_root must exactly match the authorized asset_root")
-    if runner is None:
-        return {"status": "blocked", "reason": "An external OS sandbox supervisor is required before target execution", "scope_id": scope["scope_id"], "target_root": str(target)}
-    if not _verified_sandbox_runner(runner):
-        return {"status": "blocked", "reason": "Runner lacks a signed external-supervisor OS isolation receipt", "scope_id": scope["scope_id"], "target_root": str(target)}
+    if runner is None or receipt_verifier is None:
+        return {"status": "blocked", "reason": "An authenticated external OS sandbox verifier is required before target execution", "scope_id": scope["scope_id"], "target_root": str(target)}
+    if not _verified_sandbox_runner(runner, receipt_verifier):
+        return {"status": "blocked", "reason": "Runner receipt failed authenticated external-supervisor verification", "scope_id": scope["scope_id"], "target_root": str(target)}
+    if independent_verifier is not None and independent_verifier is runner:
+        return _incomplete(scope, target, "sandbox runner cannot also be the independent verifier")
 
     output = runner.run(scope=scope, target_root=target)
     if not isinstance(output, dict):
         raise ValueError("sandbox runner must return an object")
-    required = ("findings", "coverage_ledger", "report", "source_ref", "verification_records")
+    required = ("findings", "coverage_ledger", "report", "source_ref")
     missing = [key for key in required if key not in output]
     if missing:
-        return {"status": "incomplete", "reason": "runner omitted required artifacts", "missing_artifacts": missing, "scope_id": scope["scope_id"], "target_root": str(target), "artifacts": {key: output[key] for key in output if key in {"findings", "coverage_ledger", "report"}}}
+        return _incomplete(scope, target, "runner omitted required artifacts", missing_artifacts=missing, artifacts={key: output[key] for key in output if key in {"findings", "coverage_ledger", "report"}})
     if not isinstance(output["report"], str) or not output["report"].strip():
-        return {"status": "incomplete", "reason": "REPORT.md must be non-empty text", "scope_id": scope["scope_id"], "target_root": str(target)}
+        return _incomplete(scope, target, "REPORT.md must be non-empty text")
     findings = output["findings"]
     ledger = output["coverage_ledger"]
     errors = validate_cloudflare_findings(findings) + validate_cloudflare_coverage_ledger(ledger)
     if errors:
-        return {"status": "incomplete", "reason": "Cloudflare artifact validation failed", "validation_errors": errors[:20], "scope_id": scope["scope_id"], "target_root": str(target), "artifacts": {"findings.json": findings, "cloudflare-coverage-ledger.json": ledger, "REPORT.md": output["report"]}}
-    records = output["verification_records"]
-    if not isinstance(records, dict):
-        return {"status": "incomplete", "reason": "verification_records must be an object keyed by Cloudflare fingerprint", "scope_id": scope["scope_id"], "target_root": str(target)}
+        return _incomplete(scope, target, "Cloudflare artifact validation failed", validation_errors=errors[:20], artifacts={"findings.json": findings, "cloudflare-coverage-ledger.json": ledger, "REPORT.md": output["report"]})
+    confirmed = [item for item in findings if item.get("verdict") == "confirmed"]
+    if confirmed and independent_verifier is None:
+        return _incomplete(scope, target, "confirmed findings require a separate independent verifier")
+    if independent_verifier is not None and (not callable(getattr(independent_verifier, "verify", None)) or not isinstance(getattr(independent_verifier, "verifier_id", None), str) or not independent_verifier.verifier_id.strip()):
+        return _incomplete(scope, target, "independent verifier trust configuration is invalid")
+    verification: dict[str, Any] = {}
     try:
-        sentinel_findings = [cloudflare_to_sentinel(item, asset_id=scope["asset_id"], source_ref=output["source_ref"], verification=records.get(item["fingerprint"])) for item in findings]
+        for item in confirmed:
+            record = independent_verifier.verify(item["fingerprint"], item)
+            if not isinstance(record, dict) or record.get("independent") is not True or record.get("validator_id") != independent_verifier.verifier_id:
+                return _incomplete(scope, target, "independent verifier returned unverifiable provenance")
+            verification[item["fingerprint"]] = record
+        sentinel_findings = [cloudflare_to_sentinel(item, asset_id=scope["asset_id"], source_ref=output["source_ref"], verification=verification.get(item["fingerprint"])) for item in findings]
         sentinel_ledger = cloudflare_ledger_to_sentinel(ledger, run_id=scope["scope_id"])
-    except ValueError as exc:
-        return {"status": "incomplete", "reason": str(exc), "scope_id": scope["scope_id"], "target_root": str(target)}
-    return {
-        "status": "completed", "scope_id": scope["scope_id"], "target_root": str(target),
+    except Exception as exc:
+        return _incomplete(scope, target, str(exc))
+    artifacts = {"findings.json": findings, "cloudflare-coverage-ledger.json": ledger, "coverage-ledger.json": sentinel_ledger, "REPORT.md": output["report"]}
+    unresolved_candidates = [item for item in ledger if item.get("status") == "candidate" and item.get("unresolved")]
+    upstream_incomplete = output.get("run_status") in {"incomplete", "blocked"} or bool(unresolved_candidates)
+    result = {
+        "status": "incomplete" if upstream_incomplete else "completed", "scope_id": scope["scope_id"], "target_root": str(target),
         "findings": findings, "sentinel_findings": sentinel_findings,
         "cloudflare_coverage_ledger": ledger, "coverage_ledger": sentinel_ledger,
-        "report": output["report"],
-        "artifacts": {"findings.json": findings, "cloudflare-coverage-ledger.json": ledger, "coverage-ledger.json": sentinel_ledger, "REPORT.md": output["report"]},
+        "report": output["report"], "artifacts": artifacts,
     }
+    if upstream_incomplete:
+        result["reason"] = output.get("incomplete_reason", "unresolved candidate coverage remains")
+    return result

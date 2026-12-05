@@ -122,9 +122,27 @@ class CloudflareMergeTests(unittest.TestCase):
             "remediation": {"strategy": "Add the check."},
             "severity": {"likelihood": {"score": "medium", "reason": "reachable"}, "impact": {"score": "medium", "reason": "limited"}, "overall_severity": "medium"},
             "confidence": {"score": "high", "reason": "independent source review"},
+            "conditions": [],
         })
         self.assertEqual(exported["trace"][0]["file"], "src/app.py")
         self.assertEqual(exported["evidence"][0]["line"], 10)
+
+    def test_multi_location_export_requires_ordered_trace(self):
+        source = {
+            "fingerprint": "b" * 64, "title": "Rejected issue", "status": "rejected", "verdict": "rejected",
+            "summary": "A refuted claim.", "evidence": [
+                {"kind": "source_location", "description": "redacted", "source_ref": "commit:test", "path": "src/handler.py", "start_line": 10, "redacted": True},
+                {"kind": "source_location", "description": "redacted", "source_ref": "commit:test", "path": "src/auth.py", "start_line": 20, "redacted": True},
+            ],
+        }
+        details = {"claimed_root_cause": "Claimed bypass.", "reason": "Authorization wrapper is present."}
+        with self.assertRaisesRegex(ValueError, "ordered Cloudflare trace"):
+            sentinel_to_cloudflare(source, details=details)
+        exported = sentinel_to_cloudflare(source, details={**details, "trace": [
+            {"kind": "entrypoint", "file": "src/handler.py", "line": 10, "scope": "request", "description": "Request enters."},
+            {"kind": "sink", "file": "src/auth.py", "line": 20, "scope": "authorization", "description": "Authorization is applied."},
+        ]})
+        self.assertEqual(exported["trace"][0]["kind"], "entrypoint")
 
     def test_native_validator_rejects_incomplete_findings_and_covered_units(self):
         incomplete = findings_fixture()[1].copy(); incomplete.pop("validation_plan")
@@ -141,17 +159,45 @@ class CloudflareMergeTests(unittest.TestCase):
             }
             def run(self, **kwargs):
                 return {"findings": [], "coverage_ledger": ledger_fixture(), "report": "# report", "source_ref": "commit:test", "verification_records": {}}
+        class ReceiptVerifier:
+            verifier_id = "receipt-verifier-1"
+            def verify(self, receipt):
+                return receipt.get("signature") == "signed"
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             report_only = scope_for(root); report_only["methods"] = ["owner_report_import"]
             with self.assertRaisesRegex(ValueError, "source_review or static_analysis"):
                 run_cloudflare_audit(report_only, root, runner=Runner())
-            result = run_cloudflare_audit(scope_for(root), root, runner=Runner())
+            result = run_cloudflare_audit(scope_for(root), root, runner=Runner(), receipt_verifier=ReceiptVerifier())
             self.assertEqual(result["status"], "completed")
             self.assertIn("cloudflare-coverage-ledger.json", result["artifacts"])
             broken = Runner()
             broken.run = lambda **kwargs: {"findings": [], "report": "# report", "source_ref": "commit:test", "verification_records": {}}
-            self.assertEqual(run_cloudflare_audit(scope_for(root), root, runner=broken)["status"], "incomplete")
+            self.assertEqual(run_cloudflare_audit(scope_for(root), root, runner=broken, receipt_verifier=ReceiptVerifier())["status"], "incomplete")
+
+    def test_receipt_and_independent_verifier_are_external_trust_boundaries(self):
+        class Runner:
+            sandbox_receipt = {"verification_method": "external-supervisor", "supervisor_id": "sup", "signature": "bad", **{key: True for key in {"os_enforced", "network_isolated", "unprivileged", "no_host_sockets", "no_credentials", "resource_limits", "read_only_target", "scratch_only", "cleanup_guaranteed"}}}
+            def run(self, **kwargs):
+                return {"findings": findings_fixture(), "coverage_ledger": ledger_fixture(), "report": "# report", "source_ref": "commit:test"}
+        class ReceiptVerifier:
+            verifier_id = "trusted-receipt-verifier"
+            def verify(self, receipt): return receipt.get("signature") == "good"
+        class IndependentVerifier:
+            verifier_id = "trusted-independent-verifier"
+            def verify(self, fingerprint, finding): return {"independent": True, "validator_id": self.verifier_id}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); runner = Runner()
+            self.assertEqual(run_cloudflare_audit(scope_for(root), root, runner=runner, receipt_verifier=ReceiptVerifier(), independent_verifier=IndependentVerifier())["status"], "blocked")
+            runner.sandbox_receipt["signature"] = "good"
+            result = run_cloudflare_audit(scope_for(root), root, runner=runner, receipt_verifier=ReceiptVerifier(), independent_verifier=IndependentVerifier())
+            self.assertEqual(result["status"], "completed")
+
+    def test_candidate_coverage_is_partial_and_unresolved_status_is_incomplete(self):
+        candidate = ledger_fixture()[0].copy(); candidate["status"] = "candidate"; candidate["unresolved"] = ["validation budget exhausted"]
+        from adapters.cloudflare_to_sentinel import cloudflare_ledger_to_sentinel
+        converted = cloudflare_ledger_to_sentinel([candidate], run_id="run")
+        self.assertEqual(converted["units"][0]["state"], "partial")
 
     def test_preserved_node_validators_accept_engine_shaped_artifacts(self):
         if not shutil_which("node"):

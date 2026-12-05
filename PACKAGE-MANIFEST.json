@@ -1,7 +1,7 @@
 {
   "name": "Sentinel AI Universal",
   "version": "2.0.0",
-  "generated_at": "2026-12-05T14:57:41.574086+00:00",
+  "generated_at": "2026-12-05T15:07:59.605814+00:00",
   "file_count": 192,
   "files": [
     {
@@ -21,8 +21,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 3927,
-      "sha256": "25164f0ab32c8b07c3d0a5352317bd83d436cf2dd27106bbb8d65ba2578fd115"
+      "size_bytes": 4398,
+      "sha256": "35161997c2cd96658395d36787c7b2da71a2b2def8aee2325767753d5c57c3eb"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -56,8 +56,8 @@
     },
     {
       "path": "SKILL.md",
-      "size_bytes": 4532,
-      "sha256": "04882bd110e1ed22d37ca3845667704fbe8552cbd3b86521fa94efe018c1d80a"
+      "size_bytes": 4834,
+      "sha256": "f0a5947a8777cd7ec34b085ba016af808eb34c1a3e0825459d5582351fd56e01"
     },
     {
       "path": "THIRD-PARTY-NOTICES.md",
@@ -71,13 +71,13 @@
     },
     {
       "path": "adapters/cloudflare_to_sentinel.py",
-      "size_bytes": 3654,
-      "sha256": "c26099d16b9223dd2f68a404f0ac62567d2196e3516756b2a88719426a3aded3"
+      "size_bytes": 3983,
+      "sha256": "b45c462bfdbd8db7a420d186fa6a42b1736640a500f3a2c0e3f339e4f2a1185d"
     },
     {
       "path": "adapters/sentinel_to_cloudflare.py",
-      "size_bytes": 3284,
-      "sha256": "2d81a4587463c799b8d085d1761b3d07f37f68ea1515386262be0af6f8fe80db"
+      "size_bytes": 3756,
+      "sha256": "0abdc0bc534bc41b147b9879b299229877b743e7ad20e1d4868c9eb1d0a5a0cb"
     },
     {
       "path": "agents/auditor.md",
@@ -311,8 +311,8 @@
     },
     {
       "path": "integrations/cloudflare-security-audit/README.md",
-      "size_bytes": 2169,
-      "sha256": "37f6b21f41cdbe226f490622697a5bac4d72e50764ef20fdf1656e85c00207ab"
+      "size_bytes": 2506,
+      "sha256": "41d0ab55a1c01f628cbfbc9da53eafd5c1deaae1efabc58e29217b3ab421d103"
     },
     {
       "path": "integrations/tool-adapters/IMPORT-ONLY-ADAPTERS.md",
@@ -671,8 +671,8 @@
     },
     {
       "path": "sentinel_core/cloudflare_validation.py",
-      "size_bytes": 5960,
-      "sha256": "bb8bbb8cef597c537e2dccb3f35e49d04bac719c04fc57de0ad61e2908851c40"
+      "size_bytes": 6747,
+      "sha256": "f8682920a47a29717ad79309bd6f1bec27ff6103872a3a0284269584aef20256"
     },
     {
       "path": "sentinel_core/coverage.py",
@@ -686,8 +686,8 @@
     },
     {
       "path": "sentinel_core/engine.py",
-      "size_bytes": 6008,
-      "sha256": "f987721cea300082203b4c37dacc75aa2fe162a6594ea7213f36fb1492ca83b0"
+      "size_bytes": 7638,
+      "sha256": "bf55544305df6cc6fa5b1d0ff814fe90e8ce659122bfc8113aa5c6d94c15879c"
     },
     {
       "path": "sentinel_core/imports.py",
@@ -741,8 +741,8 @@
     },
     {
       "path": "tests/test_cloudflare_merge.py",
-      "size_bytes": 11157,
-      "sha256": "fd781ca6c9da8566bfb4387ecd919eba303d71afea859a17dcc27dfbad6c9390"
+      "size_bytes": 14699,
+      "sha256": "4511600d5a1e842455b48a4c7f137e6d9100e33e22397e2b5629b8bc43550a49"
     },
     {
       "path": "tests/test_coverage.py",
