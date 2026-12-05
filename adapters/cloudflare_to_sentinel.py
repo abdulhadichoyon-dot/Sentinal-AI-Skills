@@ -34,7 +34,10 @@ def cloudflare_to_sentinel(
     if verdict not in VERDICTS:
         raise ValueError("unsupported Cloudflare verdict")
     if verdict == "confirmed":
-        if not isinstance(verification, dict) or verification.get("independent") is not True or not isinstance(verification.get("validator_id"), str) or not verification["validator_id"].strip():
+        if (not isinstance(verification, dict) or verification.get("independent") is not True
+                or verification.get("decision") != "confirmed"
+                or not isinstance(verification.get("validator_id"), str)
+                or not verification["validator_id"].strip()):
             raise ValueError("confirmed Cloudflare findings require an independent verification record")
     fingerprint = hashlib.sha256(str(finding["fingerprint"]).encode()).hexdigest()
     evidence = [_source_evidence(item, source_ref) for item in finding.get("evidence", [])]
@@ -62,7 +65,10 @@ def cloudflare_to_sentinel(
     return record
 
 
-def cloudflare_ledger_to_sentinel(ledger: list[dict[str, Any]], *, run_id: str) -> dict[str, Any]:
+def cloudflare_ledger_to_sentinel(
+    ledger: list[dict[str, Any]], *, run_id: str,
+    final_dispositions: set[str] | None = None,
+) -> dict[str, Any]:
     """Convert the upstream array ledger into Sentinel's canonical object ledger."""
     units = []
     for item in ledger:
@@ -70,7 +76,13 @@ def cloudflare_ledger_to_sentinel(ledger: list[dict[str, Any]], *, run_id: str) 
         if item["status"] == "candidate" and unresolved:
             state = "partial"
         elif item["status"] == "candidate":
-            state = "partial"
+            fingerprints = set(item.get("result_fingerprints", []))
+            resolved = (
+                not unresolved and bool(fingerprints)
+                and final_dispositions is not None
+                and fingerprints.issubset(final_dispositions)
+            )
+            state = "covered" if resolved else "partial"
         elif item["status"] == "covered":
             state = "covered"
         else:
@@ -82,7 +94,13 @@ def cloudflare_ledger_to_sentinel(ledger: list[dict[str, Any]], *, run_id: str) 
             "trust_boundary": item["boundary"],
             "control_family": item["attack_class"],
             "state": state,
-            "reason": "; ".join(unresolved) or ("Candidate requires independent validation." if item["status"] == "candidate" else "Cloudflare coverage unit imported."),
+            "reason": "; ".join(unresolved) or (
+                "Candidate fully resolved by final finding dispositions."
+                if item["status"] == "candidate" and state == "covered"
+                else "Candidate requires independent validation."
+                if item["status"] == "candidate"
+                else "Cloudflare coverage unit imported."
+            ),
             "owner": item.get("agent_id"),
             "evidence_refs": item.get("reviewed_paths", []),
         })

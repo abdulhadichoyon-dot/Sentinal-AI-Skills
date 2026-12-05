@@ -14,16 +14,42 @@ def _text(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+def _safe_relative_path(value: Any) -> bool:
+    if not _text(value) or value != value.strip() or "\\" in value or ":" in value or value.startswith(("/", "~")):
+        return False
+    return all(part not in {"", ".", ".."} and not part.endswith((" ", ".")) for part in value.split("/"))
+
+
 def _trace(items: Any) -> bool:
-    return isinstance(items, list) and bool(items) and all(isinstance(x, dict) and _text(x.get("file")) and isinstance(x.get("line"), int) and x["line"] > 0 for x in items)
+    required = {"kind", "file", "line", "scope", "description"}
+    return isinstance(items, list) and bool(items) and all(
+        isinstance(x, dict) and set(x) == required and _safe_relative_path(x.get("file"))
+        and isinstance(x.get("line"), int) and x["line"] > 0
+        and _text(x.get("scope")) and _text(x.get("description")) for x in items
+    )
 
 
 def _evidence(items: Any) -> bool:
-    return isinstance(items, list) and bool(items) and all(isinstance(x, dict) and _text(x.get("file")) and isinstance(x.get("line"), int) and x["line"] > 0 for x in items)
+    required = {"file", "line", "description"}
+    return isinstance(items, list) and bool(items) and all(
+        isinstance(x, dict) and set(x) == required and _safe_relative_path(x.get("file"))
+        and isinstance(x.get("line"), int) and x["line"] > 0 and _text(x.get("description")) for x in items
+    )
 
 
 def _conditions(items: Any) -> bool:
-    return isinstance(items, list) and all(isinstance(x, dict) and _text(x.get("kind")) and _text(x.get("description")) for x in items)
+    allowed = {"authentication_level", "authorization_role", "user_interaction", "system_configuration", "network_routing", "environmental_dependency", "data_state", "timing_dependency", "third_party_dependency"}
+    if not isinstance(items, list):
+        return False
+    seen = set()
+    for item in items:
+        if not isinstance(item, dict) or set(item) != {"kind", "description"} or item.get("kind") not in allowed or not _text(item.get("description")):
+            return False
+        key = (item["kind"], item["description"])
+        if key in seen:
+            return False
+        seen.add(key)
+    return True
 
 
 def _ordered_trace(items: Any) -> bool:
@@ -35,6 +61,10 @@ def _ordered_trace(items: Any) -> bool:
     if len(items) > 1 and (items[0]["kind"] != "entrypoint" or items[-1]["kind"] != "sink"):
         return False
     if len(items) > 2 and any(item["kind"] != "propagation" for item in items[1:-1]):
+        return False
+    if len(items) == 1 and items[0]["kind"] == "propagation":
+        return False
+    if len(items) != len({tuple(sorted(item.items())) for item in items}):
         return False
     return True
 

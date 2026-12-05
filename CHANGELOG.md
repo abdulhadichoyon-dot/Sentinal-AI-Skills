@@ -2,6 +2,9 @@
 
 ## 2.0.0 follow-up hardening
 
+- Bind sandbox receipts to the authorized scope, asset, target, worker, and launch; require an affirmative independent decision for confirmed findings.
+- Match Cloudflare conditions and traces exactly, including allowed condition kinds, unique objects, required fields, and one-step trace rules.
+- Convert fully resolved candidate coverage to covered while retaining partial state for unresolved candidates; add regressions for every reported finding.
 - Require authenticated external receipt verification and a distinct independent-verifier service; runner output cannot establish either trust claim.
 - Require confirmed export conditions and caller-supplied ordered traces for multi-location findings; validate both through the Node-free contract bridge.
 - Map unresolved Cloudflare candidate units to partial coverage and propagate incomplete upstream runs instead of claiming completion.

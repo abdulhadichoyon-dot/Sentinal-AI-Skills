@@ -32,7 +32,7 @@ _REQUIRED_SANDBOX_CHECKS = {
 }
 
 
-def _verified_sandbox_runner(runner: Any, receipt_verifier: Any) -> bool:
+def _verified_sandbox_runner(runner: Any, receipt_verifier: Any, scope: dict[str, Any], target: Path) -> bool:
     if callable(runner) or not callable(getattr(runner, "run", None)):
         return False
     receipt = getattr(runner, "sandbox_receipt", None)
@@ -45,6 +45,16 @@ def _verified_sandbox_runner(runner: Any, receipt_verifier: Any) -> bool:
     if receipt.get("verification_method") != "external-supervisor":
         return False
     if not isinstance(receipt.get("supervisor_id"), str) or not receipt["supervisor_id"].strip():
+        return False
+    if not isinstance(receipt.get("worker_id"), str) or not receipt["worker_id"].strip():
+        return False
+    if not isinstance(receipt.get("launch_id"), str) or not receipt["launch_id"].strip():
+        return False
+    if receipt.get("scope_id") != scope["scope_id"] or receipt.get("asset_id") != scope["asset_id"]:
+        return False
+    if receipt.get("target_root") != str(target):
+        return False
+    if getattr(runner, "worker_id", None) != receipt["worker_id"] or getattr(runner, "launch_id", None) != receipt["launch_id"]:
         return False
     if not all(receipt.get(key) is True for key in _REQUIRED_SANDBOX_CHECKS):
         return False
@@ -89,7 +99,7 @@ def run_cloudflare_audit(
         raise ValueError("target_root must exactly match the authorized asset_root")
     if runner is None or receipt_verifier is None:
         return {"status": "blocked", "reason": "An authenticated external OS sandbox verifier is required before target execution", "scope_id": scope["scope_id"], "target_root": str(target)}
-    if not _verified_sandbox_runner(runner, receipt_verifier):
+    if not _verified_sandbox_runner(runner, receipt_verifier, scope, target):
         return {"status": "blocked", "reason": "Runner receipt failed authenticated external-supervisor verification", "scope_id": scope["scope_id"], "target_root": str(target)}
     if independent_verifier is not None and independent_verifier is runner:
         return _incomplete(scope, target, "sandbox runner cannot also be the independent verifier")
@@ -117,11 +127,16 @@ def run_cloudflare_audit(
     try:
         for item in confirmed:
             record = independent_verifier.verify(item["fingerprint"], item)
-            if not isinstance(record, dict) or record.get("independent") is not True or record.get("validator_id") != independent_verifier.verifier_id:
+            if (not isinstance(record, dict) or record.get("independent") is not True
+                    or record.get("decision") != "confirmed"
+                    or record.get("validator_id") != independent_verifier.verifier_id):
                 return _incomplete(scope, target, "independent verifier returned unverifiable provenance")
             verification[item["fingerprint"]] = record
         sentinel_findings = [cloudflare_to_sentinel(item, asset_id=scope["asset_id"], source_ref=output["source_ref"], verification=verification.get(item["fingerprint"])) for item in findings]
-        sentinel_ledger = cloudflare_ledger_to_sentinel(ledger, run_id=scope["scope_id"])
+        final_dispositions = {item["fingerprint"] for item in findings}
+        sentinel_ledger = cloudflare_ledger_to_sentinel(
+            ledger, run_id=scope["scope_id"], final_dispositions=final_dispositions,
+        )
     except Exception as exc:
         return _incomplete(scope, target, str(exc))
     artifacts = {"findings.json": findings, "cloudflare-coverage-ledger.json": ledger, "coverage-ledger.json": sentinel_ledger, "REPORT.md": output["report"]}
