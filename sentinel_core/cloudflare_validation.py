@@ -43,7 +43,13 @@ def _conditions(items: Any) -> bool:
         return False
     seen = set()
     for item in items:
-        if not isinstance(item, dict) or set(item) != {"kind", "description"} or item.get("kind") not in allowed or not _text(item.get("description")):
+        if (
+            not isinstance(item, dict)
+            or set(item) != {"kind", "description"}
+            or not isinstance(item.get("kind"), str)
+            or item["kind"] not in allowed
+            or not _text(item.get("description"))
+        ):
             return False
         key = (item["kind"], item["description"])
         if key in seen:
@@ -153,11 +159,12 @@ def validate_cloudflare_coverage_ledger(ledger: Any) -> list[str]:
         refs = unit.get("canonical_refs")
         if not isinstance(refs, dict) or not all(_text(refs.get(k)) for k in ("surface", "boundary", "subsystem", "attack_class")):
             errors.append(f"{p}.canonical_refs: invalid references")
-        if unit.get("status") == "covered":
+        status = unit.get("status")
+        if status in {"covered", "candidate"}:
             if not _text(unit.get("agent_id")):
-                errors.append(f"{p}.agent_id: covered unit requires an owner")
+                errors.append(f"{p}.agent_id: {status} unit requires an owner")
             if not isinstance(unit.get("reviewed_paths"), list) or not unit["reviewed_paths"]:
-                errors.append(f"{p}.reviewed_paths: covered unit requires reviewed paths")
+                errors.append(f"{p}.reviewed_paths: {status} unit requires reviewed paths")
             if not isinstance(unit.get("local_checks"), list) or not unit["local_checks"]:
-                errors.append(f"{p}.local_checks: covered unit requires checks")
+                errors.append(f"{p}.local_checks: {status} unit requires checks")
     return errors

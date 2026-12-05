@@ -81,6 +81,9 @@ def cloudflare_ledger_to_sentinel(
                 not unresolved and bool(fingerprints)
                 and final_dispositions is not None
                 and fingerprints.issubset(final_dispositions)
+                and isinstance(item.get("agent_id"), str) and bool(item["agent_id"].strip())
+                and isinstance(item.get("reviewed_paths"), list) and bool(item["reviewed_paths"])
+                and isinstance(item.get("local_checks"), list) and bool(item["local_checks"])
             )
             state = "covered" if resolved else "partial"
         elif item["status"] == "covered":
